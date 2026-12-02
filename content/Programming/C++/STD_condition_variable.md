@@ -1,5 +1,5 @@
 ---
-title: std::condition_variable 정리
+title: "[STD] std::condition_variable 정리"
 author: KurtJang
 tags:
   - Blog

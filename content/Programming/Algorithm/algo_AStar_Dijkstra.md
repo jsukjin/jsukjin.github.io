@@ -1,10 +1,14 @@
 ---
-title: "[Algorithm] Dijkstra와 A* Graph Search"
+title: "[Algo] Dijkstra와 A* Graph Search"
 author: KurtJang
-tags: [Blog, "#Programming", "#Algorithm", "#CPP"]
+tags:
+  - Blog
+  - "#Programming"
+  - "#Algorithm"
+  - "#CPP"
 date: 2026-11-12
 draft: "False"
-description: "가중치 그래프 최단 경로, priority queue, heuristic 및 경로 복원"
+description: 가중치 그래프 최단 경로, priority queue, heuristic 및 경로 복원
 ---
 
 # 1. 그래프 최단 경로
@@ -49,4 +53,4 @@ bool relax(int from, int to, float edgeCost,
 
 # 4. Steam Audio에서 찾기
 
-[[core_path_finder|PathFinder 분석]]에서 queue priority, `mCosts`, `mParents`, thread index와 경로 복원 코드를 따라간다. Probe graph의 edge는 [[algo_ProbeVisibilityGraph|Probe Visibility Graph]] 문서와 [[core_path_visibility|Visibility 코드 분석]]을 참고한다.
+[[core_path_finder|PathFinder 분석]]에서 queue priority, `mCosts`, `mParents`, thread index와 경로 복원 코드를 따라간다. Probe graph의 edge는 [[grapchis_ProbeVisibilityGraph|Probe Visibility Graph]] 문서와 [[core_path_visibility|Visibility 코드 분석]]을 참고한다.

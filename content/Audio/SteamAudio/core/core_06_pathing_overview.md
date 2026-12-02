@@ -19,7 +19,7 @@ Pathing은 source와 listener 사이에 직접 보이지 않는 우회 경로가
 벽 모서리를 돌아가거나 복도/문을 통해 전달되는 소리는 source-listener 사이의 
 직선 ray 하나로 충분히 설명되지 않는다.
 
-Core Pathing은 **<strong style="color:#b3f594">Probe</strong> Batch와 미리 준비한 probe 간 경로/visibility 정보**를 사용해 
+Core Pathing은 Probe Batch와 미리 준비한 probe 간 경로/visibility 정보**를 사용해 
 후보 경로를 찾고, 현재 source/listener 위치에 해당하는 경로 음향 특성을 계산한다. 
 최종 path parameter는 [[core_04_effect_overview|PathEffect]]에서 오디오에 적용된다.
 
@@ -73,7 +73,7 @@ flowchart TB
 ```
 
 이 도식은 개념을 설명한다. 
-실제 실행 단계와 probe neighborhood 생성은 설정 및 현재 <strong style="color:#b3f594">scene</strong>/probe 상태에 따라 
+실제 실행 단계와 probe neighborhood 생성은 설정 및 현재 scene/probe 상태에 따라 
 달라질 수 있다.
 
 ---
@@ -151,7 +151,7 @@ Runtime은 현재 source/listener 위치를 probe neighborhood에 연결하고,
 개별 graph search는 [[core_path_finder|PathFinder 알고리즘과 코드 분석]]에서 확인한다. 
 Source/listener가 움직이면 neighborhood와 선택 경로가 달라질 수 있다.
 
-ProbeManager가 여러 batch의 후보를 합치고 <strong style="color:#b3f594">occlusion</strong>/weight를 처리하는 실제 코드는
+ProbeManager가 여러 batch의 후보를 합치고 occlusion/weight를 처리하는 실제 코드는
 [[core_probe_manager|ProbeManager와 ProbeNeighborhood]]를 참고한다.
 
 ```text
@@ -194,8 +194,8 @@ runtime에서는 현재 source/listener와 관련된 목표 경로를 효율적�
 
 # 6. Runtime validation과 alternate path
 
-정적 bake 이후 Scene에 문, 가구, 이동 객체 등이 바뀌면 probe 간에 유효했던 
-segment가 차단될 수 있다. Source inputs에는 baked path validation 및 필요할 때 
+정적 bake 이후 Scene에 문, 가구, 이동 객체 등이 바뀌면 probe 간에 유효했던
+segment가 차단될 수 있다. Source inputs에는 baked path validation 및 필요할 때
 alternate path를 찾기 위한 설정이 있다.
 
 ```text
@@ -212,16 +212,16 @@ current scene visibility test
           use new path if found
 ```
 
-Validation은 dynamic geometry 변화를 반영하는 데 도움이 되지만, 
-추가 ray/visibility query 비용이 발생한다. 
-무조건 모든 path에 같은 강도로 적용하는 기능이 아니라 품질과 실행 예산을 맞추는 설정이다.
+Validation은 dynamic geometry 변화를 반영하는 데 도움이 되지만,  추가 ray/visibility query 
+비용이 발생한다.  무조건 모든 path에 같은 강도로 적용하는 기능이 아니라 품질과 
+실행 예산을 맞추는 설정이다.
 
 ---
 
 # 7. 경로의 음향 결과
 
-Path Simulator는 선택한 probe segments와 source/listener의 위치를 바탕으로 경로별 
-음향 특성을 계산한다. 
+Path Simulator는 선택한 probe segments와 source/listener의 위치를 바탕으로 
+경로별  음향 특성을 계산한다. 
 
 계산 모듈
 - [[core_path_simulator|PathSimulator]]
@@ -239,10 +239,9 @@ bend angle 모델
 - 여러 경로를 구분하기 위한 delay
 - frequency-dependent EQ 계수
 
-직접음은 대개 source-listener 단일 path를 대상으로 하고, 
-Pathing은 여러 probe segment로 구성된 후보 경로들을 다룬다. 
-따라서 `DirectEffect`와 `PathEffect`는 결과 구조와 처리 방식이 다르다. 
-PCM 적용 단계는 [[core_path_effect|PathEffect 코드 분석]]에서 볼 수 있다.
+직접음은 대개 source-listener 단일 path를 대상으로 하고,  Pathing은 여러 probe segment로 
+구성된 후보 경로들을 다룬다.  따라서 `DirectEffect`와 `PathEffect`는 결과 구조와 
+처리 방식이 다르다.  PCM 적용 단계는 [[core_path_effect|PathEffect 코드 분석]]에서 볼 수 있다.
 
 ---
 

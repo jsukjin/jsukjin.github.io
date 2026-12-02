@@ -117,7 +117,7 @@ ProbeBatch가 commit하며 ProbeManager query 경로가 이를 호출한다.
 빈 probe 수이면 생성자가 바로 반환하므로 이후 root를 참조하는 query는 유효하지 않다.
 Batch commit/query 호출 계약을 유지한다.
 
-독립 구현 예제 대신 실제 tree 검색의 핵심 비교를 이해하려면 [[Programming/Algorithm/algo_BVH|BVH/공간 분할기초]]를 먼저 보고, 
+독립 구현 예제 대신 실제 tree 검색의 핵심 비교를 이해하려면 [[graphics_BVH|BVH/공간 분할기초]]를 먼저 보고, 
 이 문서의 longest-axis median split과 Core geometry BVH의 분할 전략 차이를 비교한다.
 
 ---

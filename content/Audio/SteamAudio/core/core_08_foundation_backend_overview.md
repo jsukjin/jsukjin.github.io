@@ -16,7 +16,7 @@ description: "수학·자료구조·메모리·동시성·SIMD·FFT·가속 back
 # 1. Indtroduction
 
 Core의 geometry, <strong style="color:#b3f594">simulation</strong>, <strong style="color:#b3f594">effect</strong> 코드는 여러 공통 기반 기능을 사용한다.
-Vector/Matrix 연산, 메모리 관리, 자료구조, thread scheduling, <strong style="color:#b3f594">SIMD</strong>, FFT는 그 자체로 
+Vector/Matrix 연산, 메모리 관리, 자료구조, thread scheduling, SIMD, FFT는 그 자체로
 음향 기능이기보다 상위 기능들이 사용할 공통 building block이다.
 
 ```mermaid
@@ -49,18 +49,18 @@ flowchart BT
 # 2. Math와 coordinate system
 
 Core의 Vector, Matrix, Quaternion, Box, Sphere, Triangle 등은 공간 계산과 
-geometry query의 기반이다.
-<strong style="color:#b3f594">Scene</strong> transform, ray-triangle intersection, source/listener 거리/방향, speaker 방향은 
-모두 같은 좌표 convention을 공유해야 한다.
+geometry query의 기반이다. Scene transform, ray-triangle intersection, source/listener 
+거리/방, speaker 방향은  모두 같은 좌표 convention을 공유해야 한다.
 
 - Vector는 위치, 방향, normal, ray 방향 같은 3차원 값을 표현한다.
 - Matrix와 Quaternion은 transform/회전 변환을 다룬다.
 - CoordinateSpace는 origin과 orientation basis를 묶어 source/listener 공간을 표현한다.
 - Box/Sphere/Triangle은 ray query와 BVH의 geometry primitive다.
 
-좌표 규약이 API boundary와 내부 math에서 일관되지 않으면 
-geometry intersection과 source/listener 방향이 어긋난다. 
+좌표 규약이 API boundary와 내부 math에서 일관되지 않으면  geometry intersection과
+source/listener 방향이 어긋난다. 
 Dependency가 실제 build에 포함되는 조건은 [[core_10_dependencies_overview|Dependencies Overview]]에서 확인한다. 
+
 상세: [[core_matrix|Matrix/좌표 변환]], [[core_scene|Scene]], [[core_bvh|BVH]]
 
 ---
@@ -223,7 +223,7 @@ Backend 역할: [[core_07_scene_geometry_overview#5. 구현 backend|Scene backen
 # 8. Serialization은 연산 backend와 다른 관심사다
 
 FlatBuffers `.fbs` schema는 저장하거나 전달할 데이터의 binary layout을 정의한다. 
-Scene/mesh, <strong style="color:#b3f594">ProbeBatch</strong>, baked reflection, energy/path data 등 일부 정보를
+Scene/mesh, ProbeBatch, baked reflection, energy/path data 등 일부 정보를
 serialize/deserialize할 때 사용된다.
 
 ```text

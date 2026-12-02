@@ -64,7 +64,8 @@ DirectEffect
 └─ occlusion 0.3을 실제 audio buffer의 gain/EQ에 적용
 ```
 
-`DirectSimulator`가 소리를 직접 가공하는 것이 아니며, `DirectEffect`가 ray tracing을 하는 것도 아니다.
+`DirectSimulator`가 소리를 직접 가공하는 것이 아니며, `DirectEffect`가 ray tracing을 
+하는 것도 아니다.
 
 ## 2.2 Core에는 세 가지 propagation 경로가 있다
 
@@ -74,7 +75,8 @@ DirectEffect
 | Reflections | 벽에 반사되어 도달하는 간접음 | `EnergyField`, `ImpulseResponse`, reverb parameter | `IndirectEffect` 내부 convolution/reverb |
 | Pathing | 모서리, 문, 복도 등을 거치는 우회 경로 | EQ, 도착 방향, distance ratio, SH coefficients | `PathEffect` |
 
-세 경로는 알고리즘과 결과 자료형이 다르므로 한 개의 “ray tracing 효과”로 묶어 이해하면 안 된다.
+세 경로는 알고리즘과 결과 자료형이 다르므로 한 개의 “ray tracing 효과”로 묶어 
+이해하면 안 된다.
 
 ---
 
@@ -135,8 +137,8 @@ Backend Layer    : SIMD, FFT, Embree, Radeon Rays, OpenCL, TAN
 
 ## 4.1 C API 경계
 
-외부 사용자는 `iplContextCreate`, `iplSceneCreate`, `iplSimulatorRunReflections` 같은 C 함수를
-호출한다.
+외부 사용자는 `iplContextCreate`, `iplSceneCreate`, `iplSimulatorRunReflections` 
+같은 C 함수를 호출한다.
 
 ```mermaid
 %%{init: {"theme":"base","themeVariables":{"background":"#111827","darkMode":true,"primaryColor":"#3d6049","primaryTextColor":"#dfe2e6","primaryBorderColor":"#cbd5e1","secondaryColor":"#334f70","secondaryTextColor":"#dfe2e6","secondaryBorderColor":"#cbd5e1","tertiaryColor":"#665b32","tertiaryTextColor":"#dfe2e6","tertiaryBorderColor":"#cbd5e1","clusterBkg":"#743737","clusterBorder":"#cbd5e1","lineColor":"#cbd5e1","textColor":"#dfe2e6","nodeTextColor":"#dfe2e6","actorBkg":"#303943","actorBorder":"#cbd5e1","actorTextColor":"#dfe2e6","actorLineColor":"#cbd5e1","signalColor":"#cbd5e1","signalTextColor":"#dfe2e6","labelBoxBkgColor":"#743737","labelBoxBorderColor":"#cbd5e1","labelTextColor":"#dfe2e6","activationBkgColor":"#334f70","activationBorderColor":"#cbd5e1","noteBkgColor":"#665b32","noteBorderColor":"#cbd5e1","noteTextColor":"#dfe2e6"}}}%%
@@ -214,8 +216,10 @@ C ABI는 C++ ABI보다 compiler와 언어 경계를 넘기 쉽다.
 Public API의 `IPL*` 구조체와 내부 `ipl::*` 타입 사이에서 변환이 발생한다.
 
 - `IPLMatrix4x4`는 row-major, 내부 `Matrix4x4f`는 column-major라 API boundary에서 transpose한다. 자세한 내용은 [[core_matrix]] 참고.
-- Validation layer는 항상 본 구현과 같은 의미를 가져야 하므로 API를 추가할 때 같이 갱신해야 한다.
-- 대부분의 객체는 `Context`를 통해 만들어진다. allocator, logger, <strong style="color:#b3f594">SIMD</strong> 정책과 객체 수명 기반을 한곳에서 공유하기 위함이다.
+- Validation layer는 항상 본 구현과 같은 의미를 가져야 하므로 API를 추가할 때 
+  같이 갱신해야 한다.
+- 대부분의 객체는 `Context`를 통해 만들어진다. allocator, logger, <strong style="color:#b3f594">SIMD</strong> 정책과
+  객체 수명 기반을 한곳에서 공유하기 위함이다.
 
 ### 더 공부할 곳
 
@@ -268,8 +272,9 @@ Public API의 `IPL*` 구조체와 내부 `ipl::*` 타입 사이에서 변환이 
 
 ### 왜 필요한가?
 
-게임 엔진은 자체 allocator, logger, profiler를 사용하는 경우가 많다. Core가 OS 함수나 `new/delete`에 직접
-묶이면 integration과 메모리 추적이 어려워지므로 callback과 공통 wrapper를 둔다.
+게임 엔진은 자체 allocator, logger, profiler를 사용하는 경우가 많다. 
+Core가 OS 함수나 `new/delete`에 직접 묶이면 integration과 메모리 추적이 
+어려워지므로 callback과 공통 wrapper를 둔다.
 
 기존 문서: [[core_memory_allocator]], [[core_util]]
 
@@ -288,9 +293,11 @@ Public API의 `IPL*` 구조체와 내부 `ipl::*` 타입 사이에서 변환이 
 
 `Array<T, ...>`는 다차원 contiguous storage를 제공하며 DSP와 simulation buffer에 사용된다.
 
-- `TripleBuffer<T>`는 simulation 쪽 writer와 audio 쪽 reader가 같은 IR을 동시에 수정하지 않도록 `write/share/read` 세 슬롯을 둔다.
-- FlatBuffers는 Scene, Probe, Baked Data를 pointer가 없는 binary representation으로 저장한다. 다른 실행 시점에 다시 읽어야 하므로 runtime 객체와
-    <strong style="color:#b3f594">serialization</strong> 객체가 분리되어 있다.
+- `TripleBuffer<T>`는 simulation 쪽 writer와 audio 쪽 reader가 같은 IR을 동시에 
+  수정하지 않도록 `write/share/read` 세 슬롯을 둔다.
+- FlatBuffers는 Scene, Probe, Baked Data를 pointer가 없는 binary representation으로 
+  저장한다. 
+  다른 실행 시점에 다시 읽어야 하므로 runtime 객체와 <strong style="color:#b3f594">serialization</strong> 객체가 분리되어 있다.
 
 기존 문서: [[core_Array]]
 
@@ -333,11 +340,12 @@ Public API의 `IPL*` 구조체와 내부 `ipl::*` 타입 사이에서 변환이 
 
 ### 특이사항과 이유
 
-같은 수학 연산을 scalar와 SIMD backend 양쪽에서 사용하도록 추상화한다.
+같은 수학 연산을 scalar와 SIMD backend 양쪽에서 사용하도록 추상화 한다.
 
-- `CoordinateSpace3f`는 listener/source의 `right`, `up`, `ahead`, `origin`을 묶는다. 방향성,
-    <strong style="color:#b3f594">HRTF</strong>, <strong style="color:#b3f594">Ambisonics</strong> 회전에서 기준축이 일치해야 하기 때문이다.
-- compile option에 따라 SSE/AVX/NEON 구현이 달라지므로 특정 파일이 모든 platform에서 빌드되는 것은 아니다.
+- `CoordinateSpace3f`는 listener/source의 `right`, `up`, `ahead`, `origin`을 묶는다. 
+  방향성, <strong style="color:#b3f594">HRTF</strong>, <strong style="color:#b3f594">Ambisonics</strong> 회전에서 기준축이 일치해야 하기 때문이다.
+- compile option에 따라 SSE/AVX/NEON 구현이 달라지므로 특정 파일이 
+  모든 platform에서 빌드되는 것은 아니다.
 
 기존 문서: [[core_matrix]], [[core_simd]]
 
@@ -351,9 +359,9 @@ Public API의 `IPL*` 구조체와 내부 `ipl::*` 타입 사이에서 변환이 
 
 ### 왜 graph를 사용하는가?
 
-Reflection simulation은 많은 ray job을 병렬로 처리한 후 thread-local EnergyField를 하나로 합쳐야
-한다. 단순한 병렬 loop보다 “여러 simulate job이 끝난 뒤 finalize job 실행”이라는 의존 관계를 표현할 수 있어야
-한다.
+Reflection simulation은 많은 ray job을 병렬로 처리한 후 thread-local EnergyField를 
+하나로 합쳐야 한다. 단순한 병렬 loop보다 **“여러 simulate job이 끝난 뒤 finalize job 실행”**
+이라는 의존 관계를 표현할 수 있어야 한다.
 
 ### 더 공부할 곳
 
@@ -365,7 +373,8 @@ Reflection simulation은 많은 ray job을 병렬로 처리한 후 thread-local 
 
 # 6. Scene과 Ray Tracing
 
-Scene 계층은 “게임 월드 전체”가 아니라 음향 계산에 필요한 geometry와 material을 ray query 가능한 형태로 제공한다.
+Scene 계층은 “게임 월드 전체”가 아니라 음향 계산에 필요한 geometry와 material을 
+ray query 가능한 형태로 제공한다.
 
 ## 6.1 포함 파일
 
@@ -419,7 +428,8 @@ closestHit() / anyHit() / batched query
 
 ### `commit()`이 따로 있다
 
-`addStaticMesh()`를 호출할 때마다 BVH나 backend scene을 즉시 다시 만들면 여러 개의 변경을 적용할 때 비용이 반복된다.
+`addStaticMesh()`를 호출할 때마다 BVH나 backend scene을 즉시 다시 만들면 
+여러 개의 변경을 적용할 때 비용이 반복된다.
 변경을 모아 두었다가 `commit()`에서 읽기 가능한 snapshot으로 확정한다.
 
 ### `closestHit`과 `anyHit`을 나눈다
@@ -431,8 +441,8 @@ Occlusion에 `closestHit`을 사용하면 필요 없는 계산이 늘어난다.
 
 ### InstancedMesh는 mesh가 아니라 ray를 변환한다
 
-여러 instance에 대해 geometry/BVH를 복제하지 않는다. World-space ray를 inverse transform으로
-sub-scene local space에 보낸 뒤 hit를 다시 world space로 돌린다.
+여러 instance에 대해 geometry/BVH를 복제하지 않는다. World-space ray를 
+inverse transform으로 sub-scene local space에 보낸 뒤 hit를 다시 world space로 돌린다.
 
 자세한 내용
 
@@ -506,9 +516,10 @@ flowchart LR
 - <strong style="color:#b3f594">거리 감쇠</strong>, <strong style="color:#b3f594">directivity</strong>, scalar occlusion은 전체 gain으로 합칠 수 있다.
 - 공기 흡수와 frequency-dependent transmission은 band별 값이 다르므로 EQ가 필요하다.
 - `DirectEffect`는 EQ가 필요 없는 경우 `GainEffect`만 사용하여 불필요한 filtering을 피한다.
-- Occlusion은 “막힘 정도”, transmission은 “막힌 물질을 통과하는 정도”이므로 같은 값이 아니다.
-- Delay 값은 `DirectSoundPath`에 있지만 적용 여부와 integration 방식은 caller의 설정과 effect
-pipeline을 함께 봐야 한다.
+- Occlusion은 “막힘 정도”, transmission은 “막힌 물질을 통과하는 정도”이므로 
+  같은 값이 아니다.
+- Delay 값은 `DirectSoundPath`에 있지만 적용 여부와 integration 방식은 caller의 설정과 
+  effect pipeline을 함께 봐야 한다.
 
 기존 문서
 
@@ -528,8 +539,8 @@ pipeline을 함께 봐야 한다.
 
 # 8. Reflections와 <strong style="color:#b3f594">Reverb</strong>
 
-Reflection은 Core에서 가장 긴 pipeline이다. Ray tracing 결과를 즉시 audio sample로 쓰지 않고 중간
-표현을 여러 번 바꾼다.
+Reflection은 Core에서 가장 긴 pipeline이다. Ray tracing 결과를 즉시 audio sample로 
+쓰지 않고 중간 표현을 여러 번 바꾼다.
 
 ## 8.1 전체 흐름
 

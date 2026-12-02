@@ -1,5 +1,5 @@
 ---
-title: BVH, Octree 분석
+title: "[Graphics]  BVH, Octree 분석"
 author: KurtJang
 tags:
   - Blog

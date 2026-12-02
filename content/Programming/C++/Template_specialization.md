@@ -1,5 +1,5 @@
 ---
-title: Template_Specialization
+title: "[C++] Template_Specialization"
 author: KurtJang
 tags:
   - Blog
@@ -8,10 +8,9 @@ tags:
   - "#CPP_Template"
 date: 2026-05-07
 draft: "False"
-description: "C++ Template 특수화 (Template specialization) / 부분특수화 (Partial Specialization) 개념 정리"
+description: C++ Template 특수화 (Template specialization) / 부분특수화 (Partial Specialization) 개념 정리
 ---
 <br>
-
 ---
 
 # 템플릿 특수화

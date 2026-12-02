@@ -518,7 +518,7 @@ Steam Audio API object가 reference counted라는 사실은 객체 lifetime 관�
 ## <strong style="color:#b3f594">Bake 병렬화</strong>
 
 1. reflection_baker.cpp [링크](https://github.com/ValveSoftware/steam-audio/blob/v4.8.1/core/src/core/reflection_baker.cpp):
-	- ocal pool로 <strong style="color:#b3f594">probe batch별 Reflection 병렬 처리</strong>
+	- local pool로 <strong style="color:#b3f594">probe batch별 Reflection 병렬 처리</strong>
 	
 2. path_data.cpp [링크](https://github.com/ValveSoftware/steam-audio/blob/v4.8.1/core/src/core/path_data.cpp)
 	- local pool에서 <strong style="color:#b3f594">visibility graph</strong>와 <strong style="color:#b3f594">probe별 shortest path job</strong> 실행

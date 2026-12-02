@@ -1,0 +1,41 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="800" height="420" viewBox="0 0 800 420" font-family="'Malgun Gothic', 'Segoe UI', sans-serif">
+  <defs>
+    <marker id="arrR" markerWidth="10" markerHeight="10" refX="8" refY="5" orient="auto">
+      <path d="M0,0 L10,5 L0,10 z" fill="#e53935"/>
+    </marker>
+  </defs>
+  <rect width="800" height="420" fill="#ffffff"/>
+  <text x="400" y="34" font-size="20" font-weight="bold" text-anchor="middle" fill="#263238">같은 레이, 다른 좌표계: 역변환 후에도 t는 그대로</text>
+
+  <!-- 월드 -->
+  <rect x="30" y="56" width="350" height="300" rx="10" fill="#fafafa" stroke="#90a4ae" stroke-width="1.5"/>
+  <text x="205" y="82" font-size="15" font-weight="bold" text-anchor="middle" fill="#37474f">월드 좌표계 (배치된 객체)</text>
+  <rect x="150" y="175" width="110" height="110" fill="#bbdefb" stroke="#1565c0" stroke-width="2" transform="rotate(30 205 230)"/>
+  <line x1="70" y1="110" x2="330" y2="300" stroke="#e53935" stroke-width="2.5" marker-end="url(#arrR)"/>
+  <circle cx="70" cy="110" r="5" fill="#263238"/>
+  <text x="50" y="100" font-size="13" fill="#263238">O_w</text>
+  <circle cx="150" cy="168" r="5" fill="#f9a825"/>
+  <text x="110" y="158" font-size="13" fill="#8d6e00">P(t)</text>
+  <text x="300" y="322" font-size="13" fill="#c62828">D_w</text>
+  <text x="205" y="360" font-size="15" text-anchor="middle" fill="#0d47a1">P_w(t) = O_w + t · D_w</text>
+
+  <!-- 로컬 -->
+  <rect x="420" y="56" width="350" height="300" rx="10" fill="#fafafa" stroke="#90a4ae" stroke-width="1.5"/>
+  <text x="595" y="82" font-size="15" font-weight="bold" text-anchor="middle" fill="#37474f">로컬 좌표계 (객체 기준)</text>
+  <rect x="540" y="175" width="110" height="110" fill="#bbdefb" stroke="#1565c0" stroke-width="2"/>
+  <line x1="470" y1="110" x2="690" y2="300" stroke="#e53935" stroke-width="2.5" marker-end="url(#arrR)"/>
+  <circle cx="470" cy="110" r="5" fill="#263238"/>
+  <text x="450" y="100" font-size="13" fill="#263238">O_l</text>
+  <circle cx="538" cy="169" r="5" fill="#f9a825"/>
+  <text x="498" y="158" font-size="13" fill="#8d6e00">P(t)</text>
+  <text x="670" y="322" font-size="13" fill="#c62828">D_l</text>
+  <text x="595" y="360" font-size="15" text-anchor="middle" fill="#0d47a1">P_l(t) = O_l + t · D_l</text>
+
+  <!-- 중간 연결 -->
+  <text x="400" y="200" font-size="13" text-anchor="middle" fill="#455a64">M^-1</text>
+  <text x="400" y="216" font-size="12" text-anchor="middle" fill="#455a64">(역변환)</text>
+
+  <!-- 하단 규칙 -->
+  <rect x="30" y="372" width="740" height="36" rx="8" fill="#fff3e0" stroke="#ef6c00"/>
+  <text x="400" y="395" font-size="13" text-anchor="middle" fill="#bf360c">O_l = M^-1 · O_w,  D_l = M^-1 · D_w (정규화하지 않는다) → 같은 t가 같은 교차 거리</text>
+</svg>

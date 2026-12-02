@@ -1,5 +1,5 @@
 ---
-title: Collision algorithm
+title: "[Graphics] Collision check algorithm"
 author: KurtJang
 tags:
   - Blog
@@ -8,7 +8,7 @@ tags:
   - "#Algorithm"
 date: 2026-05-19
 draft: "False"
-description: collision 관련 algorithm 분석
+description: collision check 관련 algorithm 분석
 ---
 
 ---

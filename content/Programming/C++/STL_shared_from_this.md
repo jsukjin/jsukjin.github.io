@@ -1,5 +1,5 @@
 ---
-title: STD_shared_from_this
+title: "[STD] shared_from_this"
 author: KurtJang
 tags:
   - Blog

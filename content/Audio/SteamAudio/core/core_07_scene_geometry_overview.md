@@ -40,7 +40,7 @@ Scene은 모든 음향 계산을 자체적으로 수행하지 않는다.
 다양한 Simulator가 공통 geometry query를 호출한다. 
 
 최상위 안내: [[core_00_overview|Core Overview]] ·
-<strong style="color:#b3f594">Pathing</strong> 적용 사례: [[core_06_pathing_overview|Pathing Overview]]
+**Pathing** 적용 사례: [[core_06_pathing_overview|Pathing Overview]]
 
 ---
 
@@ -122,12 +122,12 @@ Scene의 중요한 query는 다음 두 종류다.
 | `anyHit` | ray 구간에 어떤 geometry든 있는지 빠르게 확인 | 가려짐/통과 여부 |
 
 Direct transmission이나 reflection collision처럼 표면의 material이 필요한 경우 closest-hit
-성격이 중요하다. 단순 probe visibility나 line-of-sight 판정처럼 hit 유무만 필요한 경우 
+성격이 중요하다. 단순 probe visibility나 line-of-sight 판정처럼 hit 유무만 필요한 경우
 any-hit가 더 적합할 수 있다.
 
-BVH는 bounding volume 계층으로 ray가 통과하지 않는 node 전체를 건너뛰어 
-triangle 탐색량을 줄인다. 
-ray와 triangle intersection, hit record, coordinate transform도 정확성에 영향을 준다.
+BVH는 bounding volume 계층으로 ray가 통과하지 않는 node 전체를 건너뛰어  
+triangle 탐색량을 줄인다. ray와 triangle intersection, hit record, coordinate transform도 
+정확성에 영향을 준다.
 
 상세 분석: [[core_bvh|BVH]], [[core_mesh|Mesh]], [[core_matrix|Matrix/transform]], [[core_instanced_mesh|Instanced Mesh]]
 
@@ -135,7 +135,7 @@ ray와 triangle intersection, hit record, coordinate transform도 정확성에 �
 
 # 5. 구현 backend
 
-Scene의 논리적 API와 실제 <strong style="color:#b3f594">ray tracing</strong> 구현은 분리된다.
+Scene의 논리적 API와 실제 **ray tracing** 구현은 분리된다.
 
 | Scene/backend    | 역할                                                  |
 | ---------------- | --------------------------------------------------- |
@@ -187,9 +187,9 @@ Factory와 backend 선택 흐름은 [[core_01_architecture_flow#6. Scene과 Ray 
 
 # 6. Coordinate space와 instance transform
 
-Host와 Core의 좌표계가 다르면 Scene vertices, instance transform, Source,Listener를 
-일관된 규칙으로 변환해야 한다. 
-geometry만 변환하고 listener 좌표는 그대로 두면 ray query와 source/listener 거리가 
+Host와 Core의 좌표계가 다르면 Scene vertices, instance transform, 
+Source,Listener를  일관된 규칙으로 변환해야 한다. 
+geometry만 변환하고 listener 좌표는 그대로 두면 ray query와 source/listener 거리가
 서로 다른 공간을 기준으로 계산된다.
 
 Instanced mesh transform은 local mesh를 parent Scene의 위치/회전/스케일로 배치한다.
@@ -219,14 +219,33 @@ Serialize/load API가 바이너리 데이터와 runtime backend object를 연결
 
 # 8. 구현 파일을 읽는 순서
 
-1. phonon.h [링크](https://github.com/ValveSoftware/steam-audio/blob/v4.8.1/core/src/core/phonon.h): `IPLSceneSettings`, `IPLStaticMeshSettings`, `IPLMaterial`, Scene/Mesh API
-2. phonon_interfaces.h [링크](https://github.com/ValveSoftware/steam-audio/blob/v4.8.1/core/src/core/phonon_interfaces.h): public Scene/Mesh function forwarding
-3. api_scene.cpp [링크](https://github.com/ValveSoftware/steam-audio/blob/v4.8.1/core/src/core/api_scene.cpp), geometry API 구현: C handles를 API interface로 변환
-4. scene.h [링크](https://github.com/ValveSoftware/steam-audio/blob/v4.8.1/core/src/core/scene.h) / scene.cpp [링크](https://github.com/ValveSoftware/steam-audio/blob/v4.8.1/core/src/core/scene.cpp): 내부 Scene interface와 query 흐름
-5. `static_mesh.*`, `instanced_mesh.*`: geometry 데이터와 transform
-6. `bvh.*`, `ray.*`, hit.h [링크](https://github.com/ValveSoftware/steam-audio/blob/v4.8.1/core/src/core/hit.h): 기본 ray query implementation
-7. `embree_*`, `radeonrays_*`: 대체 backend 구현
-8. direct_simulator.cpp [링크](https://github.com/ValveSoftware/steam-audio/blob/v4.8.1/core/src/core/direct_simulator.cpp), reflection_simulator.cpp [링크](https://github.com/ValveSoftware/steam-audio/blob/v4.8.1/core/src/core/reflection_simulator.cpp), path_visibility.cpp
-[링크](https://github.com/ValveSoftware/steam-audio/blob/v4.8.1/core/src/core/path_visibility.cpp): Scene query 소비자 확인
+아래 순서로 보면 public API에서 Scene query 소비자까지 이어지는 흐름을 확인할 수 있다. 각 단계의 파일은 **Source file**이며, 링크는 Steam Audio v4.8.1 공식 저장소의 원본이다.
+
+1. <strong style="color:#b3f594">Public Scene/Mesh API</strong>
+   - **Source file:** [phonon.h](https://github.com/ValveSoftware/steam-audio/blob/v4.8.1/core/src/core/phonon.h) 
+   - `IPLSceneSettings`, `IPLStaticMeshSettings`, `IPLMaterial`, Scene/Mesh API
+ 
+1. <strong style="color:#b3f594">Public interface forwarding</strong>
+   - **Source file:** [phonon_interfaces.h](https://github.com/ValveSoftware/steam-audio/blob/v4.8.1/core/src/core/phonon_interfaces.h) 
+   - public Scene/Mesh 함수 전달
+   
+1. <strong style="color:#b3f594">Geometry API adapter</strong>
+   - **Source file:** [api_scene.cpp](https://github.com/ValveSoftware/steam-audio/blob/v4.8.1/core/src/core/api_scene.cpp) 
+   - C handle을 API interface로 변환
+   - 
+1. <strong style="color:#b3f594">Scene 구현과 query 흐름</strong>
+   - **Source file:** [scene.h](https://github.com/ValveSoftware/steam-audio/blob/v4.8.1/core/src/core/scene.h), [scene.cpp](https://github.com/ValveSoftware/steam-audio/blob/v4.8.1/core/src/core/scene.cpp)
+   
+1. <strong style="color:#b3f594">Static/instanced geometry</strong>
+   - **Source file:** `static_mesh.*`, `instanced_mesh.*` — geometry 데이터와 transform
+   
+1. <strong style="color:#b3f594">기본 ray query</strong>
+   - **Source file:** `bvh.*`, `ray.*`, [hit.h](https://github.com/ValveSoftware/steam-audio/blob/v4.8.1/core/src/core/hit.h)
+   
+1. <strong style="color:#b3f594">대체 acceleration backend</strong>
+   - **Source file:** `embree_*`, `radeonrays_*`
+   
+1. <strong style="color:#b3f594">Scene query 소비자</strong>
+   - **Source file:** [direct_simulator.cpp](https://github.com/ValveSoftware/steam-audio/blob/v4.8.1/core/src/core/direct_simulator.cpp), [reflection_simulator.cpp](https://github.com/ValveSoftware/steam-audio/blob/v4.8.1/core/src/core/reflection_simulator.cpp), [path_visibility.cpp](https://github.com/ValveSoftware/steam-audio/blob/v4.8.1/core/src/core/path_visibility.cpp)
 
 ---

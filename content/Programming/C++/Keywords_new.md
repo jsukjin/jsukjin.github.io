@@ -1,11 +1,11 @@
 ---
-title: keywords_new
+title: "[C++] keywords_new"
 author: KurtJang
 tags:
   - Blog
 date: 2026-05-07
 draft: "False"
-description: "operator new , new[] 에 대한 내용 정리"
+description: operator new , new[] 에 대한 내용 정리
 ---
 
 ---

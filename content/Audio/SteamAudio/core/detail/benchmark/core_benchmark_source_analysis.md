@@ -132,8 +132,8 @@ option 조건을 구성한다. 등록 패턴의 요지는 함수 본문이 regis
 - 코드상 mode는 nearest/all 계열이며 query 대상 수와 설정별 시간 출력을 해석한다.
 
 이어 읽을 문서: 
-- [[Programming/Algorithm/algo_AStar_Dijkstra|A*/Dijkstra]]
-- [[Programming/Algorithm/algo_ProbeVisibilityGraph|ProbeVisibility Graph]] 
+- [[algo_AStar_Dijkstra|A*/Dijkstra]]
+- [[grapchis_ProbeVisibilityGraph|ProbeVisibility Graph]] 
 - [[core_07_scene_geometry_overview|Geometryoverview]]
 - [[core_06_pathing_overview|Pathing overview]].
 

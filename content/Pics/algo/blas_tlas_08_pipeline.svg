@@ -1,0 +1,40 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="800" height="320" viewBox="0 0 800 320" font-family="'Malgun Gothic', 'Segoe UI', sans-serif">
+  <defs>
+    <marker id="arr" markerWidth="10" markerHeight="10" refX="8" refY="5" orient="auto">
+      <path d="M0,0 L10,5 L0,10 z" fill="#546e7a"/>
+    </marker>
+  </defs>
+  <rect width="800" height="320" fill="#ffffff"/>
+  <text x="400" y="34" font-size="20" font-weight="bold" text-anchor="middle" fill="#263238">빌드와 질의의 전체 흐름</text>
+
+  <rect x="30" y="110" width="136" height="90" rx="8" fill="#eeeeee" stroke="#616161" stroke-width="2"/>
+  <text x="98" y="140" font-size="14" font-weight="bold" text-anchor="middle" fill="#212121">1 씬 로드</text>
+  <text x="98" y="162" font-size="12" text-anchor="middle" fill="#37474f">모델 · 배치 읽기</text>
+
+  <rect x="186" y="110" width="136" height="90" rx="8" fill="#bbdefb" stroke="#1565c0" stroke-width="2"/>
+  <text x="254" y="140" font-size="14" font-weight="bold" text-anchor="middle" fill="#0d47a1">2 BLAS 빌드</text>
+  <text x="254" y="162" font-size="12" text-anchor="middle" fill="#37474f">모델마다 1회</text>
+
+  <rect x="342" y="110" width="136" height="90" rx="8" fill="#fff9c4" stroke="#f9a825" stroke-width="2"/>
+  <text x="410" y="140" font-size="14" font-weight="bold" text-anchor="middle" fill="#8d6e00">3 인스턴스 목록</text>
+  <text x="410" y="162" font-size="12" text-anchor="middle" fill="#37474f">변환 행렬 · AABB 계산</text>
+
+  <rect x="498" y="110" width="136" height="90" rx="8" fill="#ffe0b2" stroke="#ef6c00" stroke-width="2"/>
+  <text x="566" y="140" font-size="14" font-weight="bold" text-anchor="middle" fill="#e65100">4 TLAS 빌드</text>
+  <text x="566" y="162" font-size="12" text-anchor="middle" fill="#37474f">변경 때만 rebuild / refit</text>
+
+  <rect x="654" y="110" width="136" height="90" rx="8" fill="#c8e6c9" stroke="#2e7d32" stroke-width="2"/>
+  <text x="722" y="140" font-size="14" font-weight="bold" text-anchor="middle" fill="#1b5e20">5 레이 질의</text>
+  <text x="722" y="162" font-size="12" text-anchor="middle" fill="#37474f">시야·그림자·반사</text>
+
+  <g stroke="#546e7a" stroke-width="2" fill="none" marker-end="url(#arr)">
+    <line x1="168" y1="155" x2="184" y2="155"/>
+    <line x1="324" y1="155" x2="340" y2="155"/>
+    <line x1="480" y1="155" x2="496" y2="155"/>
+    <line x1="636" y1="155" x2="652" y2="155"/>
+  </g>
+
+  <text x="254" y="222" font-size="13" text-anchor="middle" fill="#0d47a1">무겁고 자주 안 바뀜 → 미리 만든다</text>
+  <text x="566" y="222" font-size="13" text-anchor="middle" fill="#e65100">가볍지만 자주 바뀜 → 매 프레임 갱신</text>
+  <text x="400" y="278" font-size="14" text-anchor="middle" fill="#263238">BLAS 준비는 로드 시점, TLAS 갱신은 프레임마다 — 두 비용을 분리하는 것이 설계의 핵심이다.</text>
+</svg>

@@ -1,5 +1,5 @@
 ---
-title: std::default_random_engine
+title: "[STD] std::default_random_engine"
 author: KurtJang
 tags:
   - Blog

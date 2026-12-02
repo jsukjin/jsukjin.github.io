@@ -1,10 +1,14 @@
 ---
-title: "[Algorithm] Probe Visibility Graph와 Path Data"
+title: "[Graphics] Probe Visibility Graph와 Path Data"
 author: KurtJang
-tags: [Blog, "#Programming", "#Algorithm", "#SteamAudio"]
+tags:
+  - Blog
+  - "#Programming"
+  - "#Algorithm"
+  - "#SteamAudio"
 date: 2026-11-12
 draft: "False"
-description: "Probe node와 visibility edge로 공간 경로를 bake하고 runtime에 탐색하는 구조"
+description: Probe node와 visibility edge로 공간 경로를 bake하고 runtime에 탐색하는 구조
 ---
 
 # 1. 그래프 모델

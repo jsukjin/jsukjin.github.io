@@ -16,8 +16,8 @@ description: "반사 ray simulation부터 EnergyField, IR/reverb 추정과 Indir
 # 1. 반사음과 잔향은 어떤 문제인가
 
 소리가 벽이나 바닥에 부딪힌 뒤 리스너에게 도달하면 직접 경로와 다른 시간·방향·에너지의 
-성분이 된다. 초기의 분리된 반사는 공간의 크기와 표면 배치를 드러내고, 이후 밀집한 반사 tail은
-공간의 잔향감으로 인식된다.
+성분이 된다. 초기의 분리된 반사는 공간의 크기와 표면 배치를 드러내고, 이후 밀집한 반사 
+tail은 공간의 잔향감으로 인식된다.
 
 Steam Audio Core는 이 과정을 단일 `reverb` 숫자로 계산하지 않는다. 
 여러 반사 ray를 추적해 **시간·주파수·방향별 에너지**를 누적하고, 이후 IR 또는 잔향 parameter로
@@ -154,7 +154,7 @@ simulation을 실행한다.
 | Mixed/hybrid workflow | 일부는 미리 계산, 일부는 runtime 검증/갱신 | 움직이는 입력과 정적 공간 정보 결합 |
 
 Bake는 source/listener가 어디로 움직여도 하나의 결과를 그대로 재생한다는 뜻이 아니다. 
-probe placement, baked layer identifier, data lookup/interpolation, <strong style="color:#b3f594">scene</strong> version 변화 등 
+probe placement, baked layer identifier, data lookup/interpolation, scene version 변화 등 
 별도 조건이 사용된다. 
 
 Bake lifecycle 관련
@@ -168,10 +168,9 @@ Bake lifecycle 관련
 
 ## 6.1 Impulse Response 복원
 
-`Reconstructor`는 EnergyField의 시간·방향·대역 분포를 
-impulse response sample sequence로 복원한다. IR은 입력 신호와 convolution할 수 있는
-시간영역 응답이다. 방향 채널이 포함되면 단순 mono response보다 공간적인 방향
-변화도 표현할 수 있다.
+`Reconstructor`는 EnergyField의 시간·방향·대역 분포를  impulse response sample sequence로
+복원한다. IR은 입력 신호와 convolution할 수 있는 시간영역 응답이다. 
+방향 채널이 포함되면 단순 mono response보다 공간적인 방향 변화도 표현할 수 있다.
 
 ```text
 EnergyField bins
@@ -185,17 +184,17 @@ Overlap-save / overlap-add convolution input
 
 ## 6.2 Parametric <strong style="color:#b3f594">reverb</strong> 추정
 
-`ReverbEstimator` 계열은 EnergyField의 decay를 분석해 
-대역별 decay time 및 관련 파라미터를 추정한다. Parametric reverb effect는 긴 공간 반응을 
-무한 길이 IR처럼 저장하지 않고, filter/delay 기반 DSP로 잔향 tail을 생성한다.
+`ReverbEstimator` 계열은 EnergyField의 decay를 분석해  대역별 decay time 및 
+관련 파라미터를 추정한다. Parametric reverb effect는 긴 공간 반응을  무한 길이 IR처럼 
+저장하지 않고, filter/delay 기반 DSP로 잔향 tail을 생성한다.
 
 IR 복원과 parametric reverb 추정은 같은 EnergyField를 사용하지만 목적과 
 output representation이 다르다.
 
 ## 6.3 Hybrid 방식
 
-Hybrid reverb는 앞부분의 중요한 반사를 convolution으로 재생하고, 
-이후 긴 tail은 parametric reverb로 잇는다.
+Hybrid reverb는 앞부분의 중요한 반사를 convolution으로 재생하고,  이후 긴 tail은 
+parametric reverb로 잇는다.
 
 ```text
 time 0 ─────────────── transition ───────────────────► tail
@@ -203,9 +202,8 @@ time 0 ─────────────── transition ─────�
        초기 반사 detail     경계 부드럽게             긴 decay를 효율적으로 생성
 ```
 
-Transition time과 overlap은 어느 구간을 convolution으로 유지하고 어디서 
-parametric tail과 섞을지 결정한다. 
-이 설정은 정확도와 CPU/memory 부담의 균형을 바꾼다.
+Transition time과 overlap은 어느 구간을 convolution으로 유지하고 어디서  parametric tail과 
+섞을지 결정한다.  이 설정은 정확도와 CPU/memory 부담의 균형을 바꾼다.
 
 ---
 
@@ -229,8 +227,7 @@ audio processing thread                    ▼
 
 `TripleBuffer` 등은 writer와 reader가 서로의 작업 중인 버퍼를 동시에 덮어쓰지 않도록 
 데이터 를 교환하는 데 사용된다.
-정확한 handoff sequence는 [[core_01_architecture_flow#12.4 Reflection 결과 전달|Reflection
-결과 전달 흐름]]에서 확인한다.
+정확한 handoff sequence는 [[core_01_architecture_flow#12.4 Reflection 결과 전달|Reflection 결과 전달 흐름]]에서 확인한다.
 
 ---
 

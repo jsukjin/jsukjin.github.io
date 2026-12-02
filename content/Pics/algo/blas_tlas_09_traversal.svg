@@ -1,0 +1,65 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="800" height="460" viewBox="0 0 800 460" font-family="'Malgun Gothic', 'Segoe UI', sans-serif">
+  <defs>
+    <marker id="arr" markerWidth="10" markerHeight="10" refX="8" refY="5" orient="auto">
+      <path d="M0,0 L10,5 L0,10 z" fill="#546e7a"/>
+    </marker>
+  </defs>
+  <rect width="800" height="460" fill="#ffffff"/>
+  <text x="400" y="34" font-size="20" font-weight="bold" text-anchor="middle" fill="#263238">스택 순회: 노드 번호는 방문 순서, 빗나간 가지는 건너뜀</text>
+
+  <!-- 트리 -->
+  <g stroke="#78909c" stroke-width="2" fill="none">
+    <line x1="260" y1="100" x2="160" y2="160"/>
+    <line x1="260" y1="100" x2="360" y2="160"/>
+    <line x1="160" y1="190" x2="110" y2="250"/>
+    <line x1="160" y1="190" x2="210" y2="250"/>
+    <line x1="360" y1="190" x2="310" y2="250"/>
+    <line x1="360" y1="190" x2="410" y2="250"/>
+  </g>
+  <!-- 루트 (1) -->
+  <rect x="200" y="70" width="120" height="30" rx="6" fill="#bbdefb" stroke="#1565c0" stroke-width="2"/>
+  <text x="260" y="90" font-size="13" text-anchor="middle" fill="#0d47a1">① 루트 AABB</text>
+  <!-- 왼쪽 자식 (2) 통과 -->
+  <rect x="100" y="160" width="120" height="30" rx="6" fill="#c8e6c9" stroke="#2e7d32" stroke-width="2"/>
+  <text x="160" y="180" font-size="13" text-anchor="middle" fill="#1b5e20">② 왼쪽 가지 (통과)</text>
+  <!-- 오른쪽 자식 (3) 빗나감 -->
+  <rect x="300" y="160" width="120" height="30" rx="6" fill="#eeeeee" stroke="#9e9e9e" stroke-width="1.5" stroke-dasharray="5,4"/>
+  <text x="360" y="180" font-size="13" text-anchor="middle" fill="#616161">③ 오른쪽 가지 (빗나감)</text>
+  <!-- 잎들 -->
+  <rect x="58" y="250" width="104" height="44" rx="6" fill="#fff9c4" stroke="#f9a825" stroke-width="1.5"/>
+  <text x="110" y="268" font-size="12" text-anchor="middle" fill="#5d4037">④ 잎 (삼각형 1~2)</text>
+  <text x="110" y="284" font-size="11" text-anchor="middle" fill="#5d4037">교차 검사 → t=6.0</text>
+  <rect x="158" y="250" width="104" height="44" rx="6" fill="#fff9c4" stroke="#f9a825" stroke-width="1.5"/>
+  <text x="210" y="268" font-size="12" text-anchor="middle" fill="#5d4037">⑤ 잎 (삼각형 3~4)</text>
+  <text x="210" y="284" font-size="11" text-anchor="middle" fill="#5d4037">t=8.5 (임시 최근접)</text>
+  <rect x="258" y="250" width="104" height="44" rx="6" fill="#eeeeee" stroke="#9e9e9e" stroke-width="1.5" stroke-dasharray="5,4"/>
+  <text x="310" y="268" font-size="12" text-anchor="middle" fill="#616161">⑥ 건너뜀</text>
+  <text x="310" y="284" font-size="11" text-anchor="middle" fill="#616161">방문 안 함</text>
+  <rect x="358" y="250" width="104" height="44" rx="6" fill="#eeeeee" stroke="#9e9e9e" stroke-width="1.5" stroke-dasharray="5,4"/>
+  <text x="410" y="268" font-size="12" text-anchor="middle" fill="#616161">⑦ 건너뜀</text>
+  <text x="410" y="284" font-size="11" text-anchor="middle" fill="#616161">방문 안 함</text>
+
+  <text x="260" y="330" font-size="13" text-anchor="middle" fill="#37474f">주황 점선 = 빗나감으로 판정된 가지. 자식 노드를 스택에 넣고 꺼내며 내려간다.</text>
+
+  <!-- 스택 상태 표 -->
+  <rect x="500" y="60" width="270" height="330" rx="10" fill="#fafafa" stroke="#cfd8dc" stroke-width="1.5"/>
+  <text x="635" y="86" font-size="15" font-weight="bold" text-anchor="middle" fill="#263238">스택 변화 (예시)</text>
+  <text x="520" y="115" font-size="13" fill="#37474f">단계   동작                  스택</text>
+  <line x1="516" y1="124" x2="754" y2="124" stroke="#b0bec5"/>
+  <text x="520" y="146" font-size="12" fill="#37474f">1  push 루트            [1]</text>
+  <text x="520" y="172" font-size="12" fill="#37474f">2  pop 1, 자식 push    [2, 3]</text>
+  <text x="520" y="198" font-size="12" fill="#37474f">3  pop 3 → 빗나감 기각  [2]</text>
+  <text x="520" y="224" font-size="12" fill="#37474f">4  pop 2, 자식 push    [4, 5]</text>
+  <text x="520" y="250" font-size="12" fill="#37474f">5  pop 5 → t=8.5       [4]</text>
+  <text x="520" y="276" font-size="12" fill="#37474f">6  pop 4 → t=6.0 (갱신)  []</text>
+  <text x="520" y="302" font-size="12" font-weight="bold" fill="#1b5e20">결과: 최근접 t = 6.0</text>
+  <text x="520" y="326" font-size="11" fill="#37474f">교차를 찾을 때마다 tMax가 줄어</text>
+  <text x="520" y="342" font-size="11" fill="#37474f">이후 박스 검사는 더 엄격해진다.</text>
+  <text x="520" y="372" font-size="11" fill="#37474f">(잎 ⑤를 먼저 검사해 tMax는 8.5로 줄었다)</text>
+
+  <!-- 하단 규칙 -->
+  <rect x="30" y="368" width="440" height="78" rx="8" fill="#f5f5f5" stroke="#cfd8dc"/>
+  <text x="50" y="392" font-size="13" fill="#263238">규칙</text>
+  <text x="50" y="414" font-size="12" fill="#37474f">· 박스 검사 실패 → 그 노드 아래 전체 생략</text>
+  <text x="50" y="434" font-size="12" fill="#37474f">· 잎 검사 시 항상 현재 tMax 를 상한으로 사용</text>
+</svg>

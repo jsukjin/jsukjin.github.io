@@ -4,8 +4,8 @@ author: KurtJang
 tags:
   - Blog
 date: 2026-11-13
-draft: "False"
-description: "요약"
+draft: "true"
+description: 요약
 ---
 
 ---
@@ -17,7 +17,14 @@ description: "요약"
 
 ![[wwise custom plugin template-1794536187723.webp|645]]
 
-![[wwise custom plugin template-1794536435904.webp|657]]
+
+![[wwise custom plugin template-1794792599935.webp|596x229]]
+
+![[wwise custom plugin template-1794536435904.webp|571x260]]
+
+
+![[wwise custom plugin template-1794792590855.webp|561x216]]
+
 
 ![[wwise custom plugin template-1794537479854.webp|572x446]]
 

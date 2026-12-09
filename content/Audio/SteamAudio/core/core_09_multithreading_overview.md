@@ -266,7 +266,7 @@ void SimulationManager::simulateDirect()
 
 이 함수 안에서 JobGraph를 만들거나 ThreadPool을 호출하지 않는다.
 
-### <strong style="color:#b3f594">Reflections</strong>: JobGraph를 만든 뒤 pool에 제출
+### Reflections: JobGraph를 만든 뒤 pool에 제출
 
 `simulateRealTimeReflections()`는 reflection backend에 job을 추가하도록 요청한 뒤,
 `mThreadPool->process()`로 실행한다.
@@ -292,7 +292,7 @@ accumulateEnergyFields();
 ThreadPool의 worker가 callback을 실행하고 끝난 뒤, manager는 에너지 누적 후속 작업을 
 진행한다.
 
-### Runtime <strong style="color:#b3f594">Pathing</strong>: 직접 findPaths 호출
+### Runtime Pathing: 직접 findPaths 호출
 
 simulation_manager.cpp [링크](https://github.com/ValveSoftware/steam-audio/blob/v4.8.1/core/src/core/simulation_manager.cpp)의 `SimulationManager::simulatePathing()`는 
 source별 probe neighborhood를 준비한 뒤 `PathSimulator::findPaths(...)`를 
@@ -407,7 +407,7 @@ Host audio mixer thread
  이는 문서가 보장하는 특정 사용 방식이지, 모든 API 객체의 모든 함수를 아무 thread에서
  동시에 호출해도 된다는 뜻은 아니다.
 
-## 7.2 <strong style="color:#b3f594">Convolution</strong> IR에는 Core 내부 TripleBuffer가 있다
+## 7.2 Convolution IR에는 Core 내부 TripleBuffer가 있다
 
 Core는 convolution IR partition을 교체할 때 `TripleBuffer<OverlapSaveFIR>`를 사용한다.
 
@@ -456,7 +456,7 @@ Steam Audio API object가 reference counted라는 사실은 객체 lifetime 관�
 
 ---
 
-# 9. CPU thread, GPU queue, <strong style="color:#b3f594">SIMD</strong>: 확인된 경계와 미확정 영역
+# 9. CPU thread, GPU queue, SIMD: 확인된 경계와 미확정 영역
 
 ## 확인된 내용
 
@@ -490,7 +490,7 @@ Steam Audio API object가 reference counted라는 사실은 객체 lifetime 관�
 
 # 10. 소스를 따라가는 순서
 
-## <strong style="color:#b3f594">ThreadPool 핵심</strong>
+## ThreadPool 핵심
 
 1. thread_pool.h [링크](https://github.com/ValveSoftware/steam-audio/blob/v4.8.1/core/src/core/thread_pool.h) / thread_pool.cpp [링크](https://github.com/ValveSoftware/steam-audio/blob/v4.8.1/core/src/core/thread_pool.cpp)
 	- <strong style="color:#b3f594">worker 생성</strong>, <strong style="color:#b3f594">wait/wake</strong>, <strong style="color:#b3f594">작업 완료 barrier</strong>, <strong style="color:#b3f594">cancellation</strong>
@@ -501,7 +501,7 @@ Steam Audio API object가 reference counted라는 사실은 객체 lifetime 관�
 3. simulation_manager.cpp [링크](https://github.com/ValveSoftware/steam-audio/blob/v4.8.1/core/src/core/simulation_manager.cpp)
 	- <strong style="color:#b3f594">Pool 생성 조건</strong>, <strong style="color:#b3f594">Reflection job 실행 단계</strong>, <strong style="color:#b3f594">후처리 순서</strong>
 
-## <strong style="color:#b3f594">Reflection 병렬 job</strong>
+## Reflection 병렬 job
 
 1. reflection_simulator.cpp [링크](https://github.com/ValveSoftware/steam-audio/blob/v4.8.1/core/src/core/reflection_simulator.cpp)
 	- <strong style="color:#b3f594">ray batch 생성</strong>, <strong style="color:#b3f594">thread-local state</strong>, <strong style="color:#b3f594">마지막 batch merge</strong>
@@ -515,7 +515,7 @@ Steam Audio API object가 reference counted라는 사실은 객체 lifetime 관�
 4. overlap_save_convolution_effect.cpp [링크](https://github.com/ValveSoftware/steam-audio/blob/v4.8.1/core/src/core/overlap_save_convolution_effect.cpp)
 	- <strong style="color:#b3f594">audio side buffer 갱신</strong>과 <strong style="color:#b3f594">crossfade</strong>
 
-## <strong style="color:#b3f594">Bake 병렬화</strong>
+## Bake 병렬화
 
 1. reflection_baker.cpp [링크](https://github.com/ValveSoftware/steam-audio/blob/v4.8.1/core/src/core/reflection_baker.cpp):
 	- local pool로 <strong style="color:#b3f594">probe batch별 Reflection 병렬 처리</strong>
@@ -529,7 +529,7 @@ Steam Audio API object가 reference counted라는 사실은 객체 lifetime 관�
 4. path_finder.cpp [링크](https://github.com/ValveSoftware/steam-audio/blob/v4.8.1/core/src/core/path_finder.cpp)
 	- <strong style="color:#b3f594">thread별 scratch</strong>와 <strong style="color:#b3f594">Dijkstra/A* 탐색</strong>
 
-## <strong style="color:#b3f594">API thread contract</strong>
+## API thread contract
 
 1. phonon.h [링크](https://github.com/ValveSoftware/steam-audio/blob/v4.8.1/core/src/core/phonon.h)
 	- `RunDirect/RunReflections/RunPathing`, `numThreads`, 

@@ -49,7 +49,7 @@ flowchart LR
 ---
 # 3. 실제 코드 분석
 
-## 3.1 Weighted <strong style="color:#b3f594">EnergyField</strong> 누적
+## 3.1 Weighted EnergyField 누적
 
 ``` cpp fold title:BakedReflectionsData weighted EnergyField lookup
 auto* probeEnergyField = lookupEnergyField(neighborhood.probeIndices[i]);

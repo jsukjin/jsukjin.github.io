@@ -142,7 +142,7 @@ slot은 index `-1` sentinel로 남는다.
 probe가 0개인 경우 `ProbeTree` 생성자는 node를 만들지 않고 반환하므로, 
 빈 batch를 commit한 뒤 lookup하지 않도록 상위 코드의 유효성 조건도 지킨다.
 
-## 3.3 <strong style="color:#b3f594">Serialization</strong>
+## 3.3 Serialization
 
 `serialize()`는 probe의 `Sphere` 배열을 FlatBuffers struct vector로 만들고 
 각 baked layer의 identifier와 type별 payload offset을 쓴다. 

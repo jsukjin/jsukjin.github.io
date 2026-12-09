@@ -29,7 +29,7 @@ Core Pathing은 Probe Batch와 미리 준비한 probe 간 경로/visibility 정�
 
 ---
 
-# 2. <strong style="color:#b3f594">Pathing</strong> architecture
+# 2. Pathing architecture
 
 ```mermaid
 %%{init: {"theme":"base","themeVariables":{"background":"#111827","darkMode":true,"primaryColor":"#3d6049","primaryTextColor":"#dfe2e6","primaryBorderColor":"#cbd5e1","secondaryColor":"#334f70","secondaryTextColor":"#dfe2e6","secondaryBorderColor":"#cbd5e1","tertiaryColor":"#665b32","tertiaryTextColor":"#dfe2e6","tertiaryBorderColor":"#cbd5e1","clusterBkg":"#743737","clusterBorder":"#cbd5e1","lineColor":"#cbd5e1","textColor":"#dfe2e6","nodeTextColor":"#dfe2e6","actorBkg":"#303943","actorBorder":"#cbd5e1","actorTextColor":"#dfe2e6","actorLineColor":"#cbd5e1","signalColor":"#cbd5e1","signalTextColor":"#dfe2e6","labelBoxBkgColor":"#743737","labelBoxBorderColor":"#cbd5e1","labelTextColor":"#dfe2e6","activationBkgColor":"#334f70","activationBorderColor":"#cbd5e1","noteBkgColor":"#665b32","noteBorderColor":"#cbd5e1","noteTextColor":"#dfe2e6"}}}%%
@@ -78,7 +78,7 @@ flowchart TB
 
 ---
 
-# 3. Probe와 <strong style="color:#b3f594">ProbeBatch</strong>
+# 3. Probe와 ProbeBatch
 
 Probe는 공간 안의 샘플 위치다. Probe를 통해 공간 전체의 모든 좌표에서 복잡한 경로 탐색을
 처음부터 하는 대신, bake 단계에서 준비한 공간 정보를 runtime lookup의 기반으로 

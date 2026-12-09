@@ -537,7 +537,7 @@ flowchart LR
 
 ---
 
-# 8. Reflections와 <strong style="color:#b3f594">Reverb</strong>
+# 8. Reflections와 Reverb
 
 Reflection은 Core에서 가장 긴 pipeline이다. Ray tracing 결과를 즉시 audio sample로 
 쓰지 않고 중간 표현을 여러 번 바꾼다.
@@ -571,7 +571,7 @@ flowchart TB
 
 ## 8.2 포함 파일
 
-### <strong style="color:#b3f594">EnergyField</strong> 표현과 생성
+### EnergyField 표현과 생성
 
 - energy_field.h [링크](https://github.com/ValveSoftware/steam-audio/blob/v4.8.1/core/src/core/energy_field.h) / energy_field.cpp [링크](https://github.com/ValveSoftware/steam-audio/blob/v4.8.1/core/src/core/energy_field.cpp)
 - energy_field_factory.h [링크](https://github.com/ValveSoftware/steam-audio/blob/v4.8.1/core/src/core/energy_field_factory.h) /  energy_field_factory.cpp [링크](https://github.com/ValveSoftware/steam-audio/blob/v4.8.1/core/src/core/energy_field_factory.cpp)
@@ -598,7 +598,7 @@ flowchart TB
 - reverb_estimator.h [링크](https://github.com/ValveSoftware/steam-audio/blob/v4.8.1/core/src/core/reverb_estimator.h)/  reverb_estimator.cpp [링크](https://github.com/ValveSoftware/steam-audio/blob/v4.8.1/core/src/core/reverb_estimator.cpp)
 - hybrid_reverb_estimator.h [링크](https://github.com/ValveSoftware/steam-audio/blob/v4.8.1/core/src/core/hybrid_reverb_estimator.h) / hybrid_reverb_estimator.cpp [링크](https://github.com/ValveSoftware/steam-audio/blob/v4.8.1/core/src/core/hybrid_reverb_estimator.cpp), `reverb.fbs`
 
-### IR <strong style="color:#b3f594">convolution</strong> - overlap-add와 overlap-save effect를 거침
+### IR convolution - overlap-add와 overlap-save effect를 거침
 
 ### Parametric/hybrid rendering
 
@@ -910,7 +910,7 @@ Local docs
 
 ---
 
-# 12. <strong style="color:#b3f594">SimulationManager</strong>: 세 경로를 묶는 중앙 조정자
+# 12. SimulationManager: 세 경로를 묶는 중앙 조정자
 
 ## 12.1 포함 파일
 

@@ -77,7 +77,7 @@ flowchart TB
 
 ---
 
-# 3. <strong style="color:#b3f594">Direct Simulation</strong>
+# 3. Direct Simulation
 
 ## 3.1 계산 대상
 
@@ -137,7 +137,7 @@ source/listener 위치·방향이 달라지거나 geometry가 동적으로 바�
 
 ---
 
-# 4. <strong style="color:#b3f594">Reflections</strong> Simulation
+# 4. Reflections Simulation
 
 Reflections는 Scene 표면에 반사된 여러 경로의 에너지를 계산한다. 
 이 계산 결과는 단일 gain보다 훨씬 큰 시공간 데이터이므로
@@ -174,7 +174,7 @@ Runtime-only와 baked flow의 차이, EnergyField/IR/reverb 재구성은
 
 ---
 
-# 5. <strong style="color:#b3f594">Pathing</strong> Simulation
+# 5. Pathing Simulation
 
 Pathing은 주변 probe들을 통해 source에서 listener로 이어질 수 있는 우회 경로를 찾고 평가한다.
 Baked path와 visibility 정보는 사전에 준비하고, runtime에서는 source/listener 

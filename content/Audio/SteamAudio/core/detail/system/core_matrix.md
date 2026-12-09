@@ -516,7 +516,7 @@ transformedHit.normal = Vector3f::unitVector(
 - inverse-transpose로 world space 변환
 - scale 때문에 길이가 바뀔 수 있으므로 마지막에 normalize
 
-## 7.2 Ambisonics <strong style="color:#b3f594">Panning</strong>
+## 7.2 Ambisonics Panning
 
 `DynamicMatrixf`는 Ambisonics 채널을 virtual speaker와 실제 speaker로 매핑하는 데 사용된다.
 

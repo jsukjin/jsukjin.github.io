@@ -330,7 +330,7 @@ void updateDirectPath(IPLSimulator simulator,
 
 # 5. 시뮬레이션 결과를 Effect와 오디오 버퍼에 연결하기
 
-## 5.1 <strong style="color:#b3f594">Simulation</strong> 값과 <strong style="color:#b3f594">Effect</strong> 적용 설정을 함께 전달한다
+## 5.1 Simulation 값과 Effect 적용 설정을 함께 전달한다
 
 `IPLSimulationOutputs::direct`의 타입은 `IPLDirectEffectParams`다. 
 두 API가 같은 구조체를 사용하므로 simulation이 계산한 수치를 effect parameter에 

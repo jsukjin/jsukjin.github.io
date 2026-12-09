@@ -75,7 +75,7 @@ triangles) - 다만 구조가 조금 다름
 
 
 
-# 2. <strong style="color:#b3f594">Probe</strong> Volume (Generate Probe)
+# 2. Probe Volume (Generate Probe)
 
 
 

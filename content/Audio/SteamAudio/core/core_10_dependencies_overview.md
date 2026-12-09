@@ -69,7 +69,7 @@ find_package(FlatBuffers REQUIRED)
 반면 Embree나 Radeon Rays 같은 가속 backend는 option이 켜져 있을 때만 탐색한다.
 찾지 못하면 해당 backend 기능을 끌 수 있다.
 
-### <strong style="color:#b3f594">FlatBuffers</strong>: 데이터 형식을 C++ 코드로 생성
+### FlatBuffers: 데이터 형식을 C++ 코드로 생성
 
 `FlatBuffers`는 저장할 데이터의 구조를 `.fbs` schema로 정의하고,
 `flatc`가 그 schema를 C++ header로 변환하게 한다.
@@ -79,7 +79,7 @@ Core는 생성된 코드를 사용해 Scene, mesh, energy field, Probe, path 데
 빌드 중 schema를 변환하는 `flatc` 실행 파일도 필요하다.
 `core/src/core/CMakeLists.txt`의 `compile_fbs` 함수가 이 변환 단계를 실행한다.
 
-### <strong style="color:#b3f594">MySOFA</strong>와 zlib: SOFA 형식의 HRTF 읽기
+### MySOFA와 zlib: SOFA 형식의 HRTF 읽기
 
 `MySOFA`는 SOFA 형식으로 저장된 <strong style="color:#b3f594">HRTF</strong> 데이터베이스를 읽는 라이브러리다.
 Core의 최상위 CMake는 `find_package(MySOFA REQUIRED)`로 이를 필수 의존성으로 찾는다.
@@ -88,7 +88,7 @@ zlib은 Core가 별도로 직접 찾는 package라기보다 `MySOFA`가 필요�
 `FindMySOFA.cmake`가 `find_package(ZLIB REQUIRED)`를 호출하고,
 `MySOFA::MySOFA` target이 `ZLIB::ZLIB`를 link dependency로 전달한다.
 
-### <strong style="color:#b3f594">FFT backend</strong>: 후보 중 하나를 선택
+### FFT backend: 후보 중 하나를 선택
 
 Convolution과 frequency-domain DSP를 실행하려면 FFT 구현이 필요하다.
 Core는 공통 FFT interface를 두고, 설정된 `FFT_LIBRARY`에 맞는 구현을 연결한다.
@@ -102,7 +102,7 @@ IPP나 FFTS가 선택되지 않으면 CMake가 `find_package(PFFFT REQUIRED)`를
 PFFFT를 기본 제공자로 선택한다.
 macOS의 Accelerate/vDSP 연결은 플랫폼과 선택된 FFT 구현에 따른 별도 CMake 조건이다.
 
-### <strong style="color:#b3f594">C/C++ 표준 라이브러리와 OS system libraries</strong>
+### C/C++ 표준 라이브러리와 OS system libraries
 
 표준 C/C++ runtime은 선택한 compiler/toolchain이 제공한다.
 그 밖에 필요한 OS library는 플랫폼별 CMake 설정에서 직접 link한다.
@@ -135,7 +135,7 @@ Windows에서는 `delayimp`를 연결한다.
 
 # 4. 선택형 계산 backend
 
-### <strong style="color:#b3f594">Embree</strong>
+### Embree
 
 Embree는 CPU ray tracing backend다.
 기본 option은 Windows/Linux x86·x64와 macOS에서 켜져 있다.
@@ -148,7 +148,7 @@ ISPC는 reflection kernel을 여러 CPU vector target용 object로 생성한다.
 - embree_reflection_simulator.cpp [링크](https://github.com/ValveSoftware/steam-audio/blob/v4.8.1/core/src/core/embree_reflection_simulator.cpp)
 - embree_reflection_simulator.ispc [링크](https://github.com/ValveSoftware/steam-audio/blob/v4.8.1/core/src/core/embree_reflection_simulator.ispc)
 
-### <strong style="color:#b3f594">Radeon Rays</strong>
+### Radeon Rays
 
 Radeon Rays는 지원 GPU에서 ray tracing과 reflection 계산을 수행한다.
 이 option은 Windows x64에서 기본적으로 켜져 있다.
@@ -160,7 +160,7 @@ Python은 `EmbedKernels.py`가 OpenCL kernel을 generated header에 넣을 때 �
 - radeonrays_reflection_simulator.cpp [링크](https://github.com/ValveSoftware/steam-audio/blob/v4.8.1/core/src/core/radeonrays_reflection_simulator.cpp)
 - radeonrays_reflection_simulator.cl [링크](https://github.com/ValveSoftware/steam-audio/blob/v4.8.1/core/src/core/radeonrays_reflection_simulator.cl)
 
-### <strong style="color:#b3f594">TrueAudio Next (TAN)</strong>
+### TrueAudio Next (TAN)
 
 TrueAudio Next는 지원 GPU에서 convolution 계산을 가속한다.
 이 option은 Windows x64에서 기본적으로 켜져 있으며,
@@ -171,7 +171,7 @@ CMake가 `TrueAudioNext` package를 찾지 못하면 비활성화된다.
 
 Windows x64에서는 관련 runtime DLL을 delay-load한다.
 
-### <strong style="color:#b3f594">Intel IPP</strong>
+### Intel IPP
 
 IPP는 vector math와 FFT 구현을 제공한다.
 option은 지원되는 Windows/Linux x86·x64와 macOS에서 기본적으로 켜져 있다.
@@ -180,7 +180,7 @@ IPP package를 찾지 못하면 CMake가 option을 끈다.
 - ipp_array_math.cpp [링크](https://github.com/ValveSoftware/steam-audio/blob/v4.8.1/core/src/core/ipp_array_math.cpp)
 - ipp_fft.cpp [링크](https://github.com/ValveSoftware/steam-audio/blob/v4.8.1/core/src/core/ipp_fft.cpp)
 
-### <strong style="color:#b3f594">FFTS</strong>
+### FFTS
 
 FFTS는 선택 가능한 FFT 구현이다.
 기본 option은 Android에서 OFF이며, 켜져 있을 때 package를 찾지 못하면
@@ -190,7 +190,7 @@ CMake가 FFTS option을 끈다.
 
 IPP나 FFTS가 FFT 제공자로 선택되지 않으면 필수 의존성인 PFFFT가 fallback으로 선택된다.
 
-### <strong style="color:#b3f594">MKL</strong>
+### MKL
 
 MKL은 선형대수 계산을 위한 선택 기능이며 기본값은 OFF다.
 사용하도록 설정해도 MKL package를 찾지 못하면 CMake가 option을 끈다.

@@ -46,7 +46,7 @@ option 조건을 구성한다. 등록 패턴의 요지는 함수 본문이 regis
 따라서 공통 harness가 동일한 warm-up, 반복 횟수, 통계량을 강제하지 않는다.
 
 ---
-# 3. <strong style="color:#b3f594">Spatial audio</strong> 및 <strong style="color:#b3f594">effect</strong> workload
+# 3. Spatial audio 및 effect workload
 
 <strong style="color:#b3f594">panning</strong> 
 - benchmark_panning.cpp [링크](https://github.com/ValveSoftware/steam-audio/blob/v4.8.1/core/src/benchmark/benchmark_panning.cpp). Speaker
@@ -137,7 +137,7 @@ option 조건을 구성한다. 등록 패턴의 요지는 함수 본문이 regis
 - [[core_07_scene_geometry_overview|Geometryoverview]]
 - [[core_06_pathing_overview|Pathing overview]].
 
-# 5. Reflection, <strong style="color:#b3f594">reverb</strong> 및 reconstruction workload
+# 5. Reflection, reverb 및 reconstruction workload
 
 <strong style="color:#b3f594">reflections</strong> 
 - benchmark_reflections.cpp [링크](https://github.com/ValveSoftware/steam-audio/blob/v4.8.1/core/src/benchmark/benchmark_reflections.cpp)는 ray, bounce, source, thread, simulation duration, 
@@ -170,7 +170,7 @@ option 조건을 구성한다. 등록 패턴의 요지는 함수 본문이 regis
 - [[core_probes_baking|Probe baking]]
 
 ---
-# 6. <strong style="color:#b3f594">Convolution</strong> workload
+# 6. Convolution workload
 
 <strong style="color:#b3f594">convolution</strong> 
 - benchmark_convolution.cpp [링크](https://github.com/ValveSoftware/steam-audio/blob/v4.8.1/core/src/benchmark/benchmark_convolution.cpp)는 설정과 backend에 따라 input/IR block 처리 성능측정

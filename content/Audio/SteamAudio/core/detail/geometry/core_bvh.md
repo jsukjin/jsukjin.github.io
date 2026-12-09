@@ -15,7 +15,7 @@ description: "[SteamAudio] BVH 분석 (core module)"
 
 # 1. Introduction
 
-## <strong style="color:#b3f594">BVH</strong> (Bounding Volume Hierarchy)
+## BVH (Bounding Volume Hierarchy)
 
 ![[core_bvh-1782879266800.webp|650x294]]
 

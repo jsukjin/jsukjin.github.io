@@ -60,7 +60,7 @@ flowchart TD
     class Fields,Sim,Jobs,Convert,Store,Callback level4;
 ```
 
-## 3.1 실제 <strong style="color:#b3f594">simulation</strong> 호출
+## 3.1 실제 simulation 호출
 
 ``` cpp fold title:ReflectionBaker가 simulation job을 만들고 기다리는 위치
 jobGraph.reset();

@@ -93,7 +93,7 @@ SIMD 데이터는 특정 alignment를 요구할 수 있고, API handle 객체는
 
 ---
 
-# 4. JobGraph와 <strong style="color:#b3f594">ThreadPool</strong>
+# 4. JobGraph와 ThreadPool
 
 시뮬레이션의 일부 작업은 여러 source, ray batch, probe 등을 기준으로 나누어 실행할 수 있다.
 `ThreadPool`은 worker를 제공하고, `Job`/`JobGraph`는 작업과 dependency를 표현한다.
@@ -138,7 +138,7 @@ DSP/math kernel에서 이점이 크다.
 
 ---
 
-# 6. FFT와 <strong style="color:#b3f594">convolution</strong> backend
+# 6. FFT와 convolution backend
 
 Convolution을 frequency domain에서 계산하면 sample count가 큰 경우 
 direct multiply-accumulate 방식보다 유리할 수 있다. 

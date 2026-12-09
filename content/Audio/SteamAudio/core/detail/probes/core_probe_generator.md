@@ -7,7 +7,7 @@ draft: "False"
 description: "ProbeArray, centroid 및 uniform-floor probe 생성 코드 흐름과 C API 연결"
 ---
 ---
-# 1. <strong style="color:#b3f594">Probe</strong> 생성이 하는 일
+# 1. Probe 생성이 하는 일
 
 `ProbeGenerator`는 bake 영역(OBB transform)과 Scene query를 받아 
 공간을 대표할 probe의 위치와 influence sphere를 만든다. 

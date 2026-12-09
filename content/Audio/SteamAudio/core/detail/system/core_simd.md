@@ -12,7 +12,7 @@ description: "[SteamAudio] SIMD 구조 분석"
 ---
 ---
 
-# 1. <strong style="color:#b3f594">SIMD</strong>
+# 1. SIMD
 
 
 <strong style="color:#b3f594">SIMD = Single Instruction Multiple Data</strong>란?

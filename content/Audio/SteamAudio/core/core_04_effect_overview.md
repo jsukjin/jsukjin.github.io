@@ -68,7 +68,7 @@ flowchart LR
 
 ---
 
-# 3. DirectEffect: <strong style="color:#b3f594">직접음</strong> parameter 적용
+# 3. DirectEffect: 직접음 parameter 적용
 
 `DirectEffect`는 `IPLDirectEffectParams`를 이용해 direct level과 spectral character를 
 입력 PCM에 적용한다.
@@ -128,7 +128,7 @@ IR 생성·partition과 audio frame convolution이 다른 thread/context에서 �
 
 ---
 
-# 5. PathEffect: 다중 <strong style="color:#b3f594">probe</strong> 경로 재생
+# 5. PathEffect: 다중 probe 경로 재생
 
 Pathing은 source와 listener 사이에 여러 probe 경로가 있을 수 있다. 
 `PathEffect`는 경로별 attenuation, delay, EQ, 방향 표현을 적용하고 적절히 합산한다. 
@@ -159,13 +159,13 @@ Direct/Indirect/Path Effect가 소리를 감쇠하거나 시간/주파수 응답
 그 소리를 어느 speaker/귀에 어떻게 분배하는 것은 별도의 관심사다. 
 Spatial rendering은 방향 표현과 출력 기기 사이의 연결을 맡는다.
 
-## 6.1 <strong style="color:#b3f594">Panning</strong>
+## 6.1 Panning
 
 Panning은 source 방향을 speaker 방향과 비교해 각 채널의 gain을 계산한다. 
 Stereo나 surround speaker set에서 방향 인상을 채널별 level 분배로 만든다. 
 [[core_panning_effect|PanningEffect 상세]]
 
-## 6.2 Binaural/<strong style="color:#b3f594">HRTF</strong>
+## 6.2 Binaural/HRTF
 
 Binaural rendering은 source 방향에 따라 좌우 귀에 도달하는 신호 차이를 HRTF 필터로 표현한다.
 HRTF는 방향별 필터 데이터이고, HRTF database/map은 방향 측정점과 interpolation을 관리한다.
@@ -173,7 +173,7 @@ HRTF는 방향별 필터 데이터이고, HRTF database/map은 방향 측정점�
 
 관련 구현: `hrtf_database.*`, `hrtf_map.*`, `sofa_hrtf_map.*`, `binaural_effect.*`, `cipic_124.inl`.
 
-## 6.3 <strong style="color:#b3f594">Ambisonics</strong>
+## 6.3 Ambisonics
 
 Ambisonics는 방향 음장을 채널별 speaker signal이 아닌 spherical harmonics 계수로 표현한다.
 Core에는 encode, rotate, decode, panning, binaural 처리 모듈이 있다.
@@ -187,7 +187,7 @@ Ambisonics는 propagation algorithm이 아니라 방향 음장의 표현/회전/
 
 ---
 
-# 7. <strong style="color:#b3f594">오디오 버퍼</strong> 계약
+# 7. 오디오 버퍼 계약
 
 Steam Audio의 `IPLAudioBuffer`는 32-bit float PCM을 사용하며 모든 채널 데이터는 <strong style="color:#b3f594">deinterleaved</strong> 형식이다.
 

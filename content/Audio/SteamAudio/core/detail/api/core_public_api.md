@@ -113,7 +113,7 @@ ContextHandle createContext()
 > Effect 구현은 [Effect wrapper 분석](core_public_api_effect_sources.md),
 > backend와 data wrapper는 [Backend·data wrapper 분석](core_public_api_data_sources.md)을 참고한다.
 
-### <strong style="color:#b3f594">Public ABI와 공통 문서</strong>
+### Public ABI와 공통 문서
 
 - docs.h [링크](https://github.com/ValveSoftware/steam-audio/blob/v4.8.1/core/src/core/docs.h)
 - phonon.h [링크](https://github.com/ValveSoftware/steam-audio/blob/v4.8.1/core/src/core/phonon.h)
@@ -123,7 +123,7 @@ ContextHandle createContext()
 - phonon.rc.in [링크](https://github.com/ValveSoftware/steam-audio/blob/v4.8.1/core/src/core/phonon.rc.in)
 - phonon_version.h.in [링크](https://github.com/ValveSoftware/steam-audio/blob/v4.8.1/core/src/core/phonon_version.h.in)
 
-### <strong style="color:#b3f594">Context, Scene와 serialization</strong>
+### Context, Scene와 serialization
 
 - api_context.h [링크](https://github.com/ValveSoftware/steam-audio/blob/v4.8.1/core/src/core/api_context.h)
 - api_context.cpp [링크](https://github.com/ValveSoftware/steam-audio/blob/v4.8.1/core/src/core/api_context.cpp)
@@ -133,14 +133,14 @@ ContextHandle createContext()
 - api_serialized_object.h [링크](https://github.com/ValveSoftware/steam-audio/blob/v4.8.1/core/src/core/api_serialized_object.h)
 - api_serialized_object.cpp [링크](https://github.com/ValveSoftware/steam-audio/blob/v4.8.1/core/src/core/api_serialized_object.cpp)
 
-### <strong style="color:#b3f594">Simulator와 baking</strong>
+### Simulator와 baking
 
 - api_simulator.h [링크](https://github.com/ValveSoftware/steam-audio/blob/v4.8.1/core/src/core/api_simulator.h)
 - api_simulator.cpp [링크](https://github.com/ValveSoftware/steam-audio/blob/v4.8.1/core/src/core/api_simulator.cpp)
 - api_advanced_simulation.cpp [링크](https://github.com/ValveSoftware/steam-audio/blob/v4.8.1/core/src/core/api_advanced_simulation.cpp)
 - api_baking.cpp [링크](https://github.com/ValveSoftware/steam-audio/blob/v4.8.1/core/src/core/api_baking.cpp)
 
-### <strong style="color:#b3f594">Effect wrappers</strong>
+### Effect wrappers
 
 - api_direct_effect.h [링크](https://github.com/ValveSoftware/steam-audio/blob/v4.8.1/core/src/core/api_direct_effect.h)
 - api_direct_effect.cpp [링크](https://github.com/ValveSoftware/steam-audio/blob/v4.8.1/core/src/core/api_direct_effect.cpp)
@@ -165,7 +165,7 @@ ContextHandle createContext()
 - api_ambisonics_rotate_effect.h [링크](https://github.com/ValveSoftware/steam-audio/blob/v4.8.1/core/src/core/api_ambisonics_rotate_effect.h)
 - api_ambisonics_rotate_effect.cpp [링크](https://github.com/ValveSoftware/steam-audio/blob/v4.8.1/core/src/core/api_ambisonics_rotate_effect.cpp)
 
-### <strong style="color:#b3f594">Device와 data wrappers</strong>
+### Device와 data wrappers
 
 - api_embree_device.h [링크](https://github.com/ValveSoftware/steam-audio/blob/v4.8.1/core/src/core/api_embree_device.h)
 - api_embree_device.cpp [링크](https://github.com/ValveSoftware/steam-audio/blob/v4.8.1/core/src/core/api_embree_device.cpp)
@@ -187,7 +187,7 @@ ContextHandle createContext()
 - api_reconstructor.h [링크](https://github.com/ValveSoftware/steam-audio/blob/v4.8.1/core/src/core/api_reconstructor.h)
 - api_reconstructor.cpp [링크](https://github.com/ValveSoftware/steam-audio/blob/v4.8.1/core/src/core/api_reconstructor.cpp)
 
-### <strong style="color:#b3f594">Validation</strong>
+### Validation
 
 - api_validation_layer.cpp [링크](https://github.com/ValveSoftware/steam-audio/blob/v4.8.1/core/src/core/api_validation_layer.cpp)
 

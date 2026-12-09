@@ -13,7 +13,7 @@ description: "Host geometry를 acoustic Scene, mesh, material, ray query, 가속
 
 ---
 
-# 1. <strong style="color:#b3f594">Scene</strong>/Geometry 계층의 역할
+# 1. Scene/Geometry 계층의 역할
 
 Simulation은 소리가 지오메트리에서 부딪히거나 막히는지를 알아야 한다. 
 `Scene & Geometry` 계층은 Host의 mesh와 acoustic material을 Core가 

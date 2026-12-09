@@ -97,7 +97,7 @@ Benchmark executable도 Core를 link하므로 Core configure 옵션 및 필수 d
 각 workload는 `BENCHMARK(name)`으로 등록된 이름 하나에 대응한다.
 `phonon_perf`에서 이름을 지정하거나 `all`을 실행해 해당 측정을 선택한다.
 
-### <strong style="color:#b3f594">Spatial audio effects</strong>
+### Spatial audio effects
 
 이 묶음은 speaker panning, binaural rendering, HRTF 처리,
 virtual surround, Ambisonics 렌더링과 effect 생성 비용을 측정한다.
@@ -110,14 +110,14 @@ virtual surround, Ambisonics 렌더링과 effect 생성 비용을 측정한다.
 - `ambisonicsrotation`: benchmark_ambisonicsrotation.cpp [링크](https://github.com/ValveSoftware/steam-audio/blob/v4.8.1/core/src/benchmark/benchmark_ambisonicsrotation.cpp)
 - `binauraleffect`: benchmark_binauraleffect.cpp [링크](https://github.com/ValveSoftware/steam-audio/blob/v4.8.1/core/src/benchmark/benchmark_binauraleffect.cpp)
 
-### <strong style="color:#b3f594">Direct / path effects</strong>
+### Direct / path effects
 
 이 workload는 channel 수와 transmission 설정에 따른 PCM effect 처리 비용을 비교한다.
 
 - `directsoundeffect`: benchmark_directsoundeffect.cpp [링크](https://github.com/ValveSoftware/steam-audio/blob/v4.8.1/core/src/benchmark/benchmark_directsoundeffect.cpp)
 - `patheffect`: benchmark_patheffect.cpp [링크](https://github.com/ValveSoftware/steam-audio/blob/v4.8.1/core/src/benchmark/benchmark_patheffect.cpp)
 
-### <strong style="color:#b3f594">Scene / ray / path</strong>
+### Scene / ray / path
 
 여기서는 Scene 초기화와 backend, ray 처리량, 경로 탐색,
 Probe visibility와 lookup 등 geometry 및 pathing 작업을 측정한다.
@@ -128,7 +128,7 @@ Probe visibility와 lookup 등 geometry 및 pathing 작업을 측정한다.
 - `pathing`: benchmark_pathing.cpp [링크](https://github.com/ValveSoftware/steam-audio/blob/v4.8.1/core/src/benchmark/benchmark_pathing.cpp)
 - `probelookup`: benchmark_probelookup.cpp [링크](https://github.com/ValveSoftware/steam-audio/blob/v4.8.1/core/src/benchmark/benchmark_probelookup.cpp)
 
-### <strong style="color:#b3f594">Reflection / reverb</strong>
+### Reflection / reverb
 
 Reflection ray 설정과 thread 비용, reverb effect,
 hybrid reflection pipeline, impulse response reconstruction을 측정한다.
@@ -138,7 +138,7 @@ hybrid reflection pipeline, impulse response reconstruction을 측정한다.
 - `hybridreverbsimulator`: benchmark_hybridreverbsimulator.cpp [링크](https://github.com/ValveSoftware/steam-audio/blob/v4.8.1/core/src/benchmark/benchmark_hybridreverbsimulator.cpp)
 - `reconstruction`: benchmark_reconstruction.cpp [링크](https://github.com/ValveSoftware/steam-audio/blob/v4.8.1/core/src/benchmark/benchmark_reconstruction.cpp)
 
-### <strong style="color:#b3f594">Baking</strong>
+### Baking
 
 Reflection bake와 path bake에서 설정, Probe 수, thread 수,
 실행 시간과 직렬화 결과 크기를 비교한다.
@@ -146,7 +146,7 @@ Reflection bake와 path bake에서 설정, Probe 수, thread 수,
 - `baking`: benchmark_baking.cpp [링크](https://github.com/ValveSoftware/steam-audio/blob/v4.8.1/core/src/benchmark/benchmark_baking.cpp)
 - `pathingbake`: benchmark_pathingbake.cpp [링크](https://github.com/ValveSoftware/steam-audio/blob/v4.8.1/core/src/benchmark/benchmark_pathingbake.cpp)
 
-### <strong style="color:#b3f594">Convolution</strong>
+### Convolution
 
 CPU convolution과 설정 및 지원 여부에 따른 TAN/Radeon Rays 경로를 비교한다.
 

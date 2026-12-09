@@ -21,7 +21,7 @@ description: "Steam Audio Effect C API wrapper별 역할과 공식 source 링크
 
 # 2. 파일별 역할과 원본 링크
 
-### <strong style="color:#b3f594">Ambisonics effects</strong>
+### Ambisonics effects
 
 ## api_ambisonics_binaural_effect.cpp
 
@@ -83,7 +83,7 @@ Ambisonics rotate C API wrapper의 클래스와 내부 effect handle을 선언�
 
 - [링크](https://github.com/ValveSoftware/steam-audio/blob/v4.8.1/core/src/core/api_ambisonics_rotate_effect.h)
 
-### <strong style="color:#b3f594">Binaural effect</strong>
+### Binaural effect
 
 ## api_binaural_effect.cpp
 
@@ -97,7 +97,7 @@ Binaural effect wrapper의 API interface, 내부 handle과 lifecycle method를 �
 
 - [링크](https://github.com/ValveSoftware/steam-audio/blob/v4.8.1/core/src/core/api_binaural_effect.h)
 
-### <strong style="color:#b3f594">Direct effect</strong>
+### Direct effect
 
 ## api_direct_effect.cpp
 
@@ -111,7 +111,7 @@ Direct effect C API wrapper의 클래스, parameter 연결과 내부 handle inte
 
 - [링크](https://github.com/ValveSoftware/steam-audio/blob/v4.8.1/core/src/core/api_direct_effect.h)
 
-### <strong style="color:#b3f594">Indirect effect</strong>
+### Indirect effect
 
 ## api_indirect_effect.cpp
 
@@ -125,7 +125,7 @@ Indirect effect wrapper의 effect type, 내부 handle과 API method interface를
 
 - [링크](https://github.com/ValveSoftware/steam-audio/blob/v4.8.1/core/src/core/api_indirect_effect.h)
 
-### <strong style="color:#b3f594">Panning effect</strong>
+### Panning effect
 
 ## api_panning_effect.cpp
 
@@ -139,7 +139,7 @@ Panning effect C API wrapper의 클래스와 내부 handle interface를 선언�
 
 - [링크](https://github.com/ValveSoftware/steam-audio/blob/v4.8.1/core/src/core/api_panning_effect.h)
 
-### <strong style="color:#b3f594">Virtual surround effect</strong>
+### Virtual surround effect
 
 ## api_virtual_surround_effect.cpp
 

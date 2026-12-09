@@ -112,7 +112,7 @@ Air absorption은 표면 반사와 다른 현상으로, 공기를 이동하는 �
 
 ---
 
-# 4. <strong style="color:#b3f594">EnergyField</strong>: 시뮬레이션과 재생 사이의 중간 표현
+# 4. EnergyField: 시뮬레이션과 재생 사이의 중간 표현
 
 EnergyField는 reflected energy를 bin 단위로 누적한다. 여러 축을 유지한다.
 
@@ -140,7 +140,7 @@ Reflection backend details
 
 ---
 
-# 5. Baked reflections와 Runtime <strong style="color:#b3f594">reflections</strong>
+# 5. Baked reflections와 Runtime reflections
 
 반사 계산은 비쌀 수 있으므로 Core는 bake된 data를 사용할 수 있다. 
 Bake에서는 특정 <strong style="color:#b3f594">probe</strong> 위치/identifier와 연결된 반사 결과를 사전에 계산해 저장한다. 
@@ -182,7 +182,7 @@ ImpulseResponse samples
 Overlap-save / overlap-add convolution input
 ```
 
-## 6.2 Parametric <strong style="color:#b3f594">reverb</strong> 추정
+## 6.2 Parametric reverb 추정
 
 `ReverbEstimator` 계열은 EnergyField의 decay를 분석해  대역별 decay time 및 
 관련 파라미터를 추정한다. Parametric reverb effect는 긴 공간 반응을  무한 길이 IR처럼 

@@ -1,0 +1,41 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="800" height="400" viewBox="0 0 800 400">
+  <defs>
+    <marker id="a6" markerWidth="10" markerHeight="10" refX="9" refY="5" orient="auto">
+      <path d="M0,0 L10,5 L0,10 z" fill="#c62828"/>
+    </marker>
+    <marker id="a6g" markerWidth="10" markerHeight="10" refX="9" refY="5" orient="auto">
+      <path d="M0,0 L10,5 L0,10 z" fill="#1565c0"/>
+    </marker>
+  </defs>
+  <rect width="800" height="400" fill="#ffffff"/>
+  <text x="400" y="30" font-family="'Malgun Gothic', 'Segoe UI', sans-serif" font-size="20" font-weight="bold" text-anchor="middle" fill="#222">가상 음원: 꺾인 경로를 한 방향의 직선 거리로 바꾼다</text>
+  <!-- real path (schematic, not to scale) -->
+  <polyline points="120,330 120,250 300,250 300,330" fill="none" stroke="#1565c0" stroke-width="3" marker-end="url(#a6g)"/>
+  <g font-family="'Malgun Gothic', 'Segoe UI', sans-serif" font-size="14" fill="#0d47a1">
+    <text x="100" y="296" text-anchor="end">3</text>
+    <text x="210" y="240" text-anchor="middle">4</text>
+    <text x="320" y="296">3</text>
+  </g>
+  <g font-family="'Malgun Gothic', 'Segoe UI', sans-serif" font-size="15" font-weight="bold" text-anchor="middle">
+    <circle cx="120" cy="250" r="14" fill="#c8e6c9" stroke="#2e7d32" stroke-width="2"/>
+    <text x="120" y="255" fill="#1b5e20">Q0</text>
+    <circle cx="300" cy="250" r="14" fill="#bbdefb" stroke="#1565c0" stroke-width="2"/>
+    <text x="300" y="255" fill="#0d47a1">Q1</text>
+    <circle cx="300" cy="330" r="14" fill="#c8e6c9" stroke="#2e7d32" stroke-width="2"/>
+    <text x="300" y="335" fill="#1b5e20">Q5</text>
+  </g>
+  <!-- virtual source straight up from listener probe -->
+  <line x1="300" y1="316" x2="300" y2="110" stroke="#c62828" stroke-width="2" stroke-dasharray="8,6" marker-end="url(#a6)"/>
+  <circle cx="300" cy="96" r="16" fill="#ffcdd2" stroke="#c62828" stroke-width="2"/>
+  <text x="300" y="101" font-family="'Malgun Gothic', 'Segoe UI', sans-serif" font-size="14" font-weight="bold" text-anchor="middle" fill="#b71c1c">V</text>
+  <text x="318" y="210" font-family="'Malgun Gothic', 'Segoe UI', sans-serif" font-size="14" fill="#c62828">V = Q5 + 10 × 방향(Q4 − Q5)</text>
+  <!-- explanation -->
+  <rect x="470" y="120" width="290" height="190" rx="10" fill="#f5f5f5" stroke="#616161" stroke-width="2"/>
+  <g font-family="'Malgun Gothic', 'Segoe UI', sans-serif" font-size="14" fill="#222">
+    <text x="490" y="150" font-weight="bold">읽는 법</text>
+    <text x="490" y="180">• 방향: listener 에서 V 를 본 방향</text>
+    <text x="490" y="205">• 거리: 경로 총 길이 10</text>
+    <text x="490" y="230">• SH 계수: 방향 × 거리 감쇠 로 투영</text>
+    <text x="490" y="265" fill="#616161" font-size="12">축척과 위치는 설명용으로 단순화했다</text>
+  </g>
+</svg>

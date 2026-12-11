@@ -1,0 +1,28 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="800" height="300" viewBox="0 0 800 300">
+  <defs>
+    <marker id="arr1" markerWidth="10" markerHeight="10" refX="9" refY="5" orient="auto">
+      <path d="M0,0 L10,5 L0,10 z" fill="#2e7d32"/>
+    </marker>
+    <marker id="arr1r" markerWidth="10" markerHeight="10" refX="9" refY="5" orient="auto">
+      <path d="M0,0 L10,5 L0,10 z" fill="#c62828"/>
+    </marker>
+  </defs>
+  <rect width="800" height="300" fill="#ffffff"/>
+  <text x="400" y="30" font-family="'Malgun Gothic', 'Segoe UI', sans-serif" font-size="20" font-weight="bold" text-anchor="middle" fill="#222">벽 뒤의 소리: 직선은 막히고 문(모서리)으로 돌아온다</text>
+  <!-- wall with a door gap -->
+  <rect x="385" y="70" width="30" height="100" fill="#eeeeee" stroke="#616161" stroke-width="2"/>
+  <rect x="385" y="210" width="30" height="90" fill="#eeeeee" stroke="#616161" stroke-width="2"/>
+  <text x="400" y="290" font-family="'Malgun Gothic', 'Segoe UI', sans-serif" font-size="13" text-anchor="middle" fill="#616161">벽</text>
+  <text x="400" y="195" font-family="'Malgun Gothic', 'Segoe UI', sans-serif" font-size="13" text-anchor="middle" fill="#616161">문</text>
+  <!-- direct line: blocked -->
+  <line x1="120" y1="130" x2="680" y2="130" stroke="#c62828" stroke-width="2" stroke-dasharray="8,6"/>
+  <text x="400" y="122" font-family="'Malgun Gothic', 'Segoe UI', sans-serif" font-size="14" text-anchor="middle" fill="#c62828">직선 S→L: 벽에 막힘</text>
+  <!-- diffracted path through the door -->
+  <polyline points="120,180 400,190 680,180" fill="none" stroke="#2e7d32" stroke-width="3" marker-end="url(#arr1)"/>
+  <text x="400" y="245" font-family="'Malgun Gothic', 'Segoe UI', sans-serif" font-size="14" text-anchor="middle" fill="#2e7d32">문 모서리에서 꺾여 들어온다 (회절)</text>
+  <!-- source and listener -->
+  <circle cx="120" cy="180" r="14" fill="#c8e6c9" stroke="#2e7d32" stroke-width="2"/>
+  <text x="120" y="186" font-family="'Malgun Gothic', 'Segoe UI', sans-serif" font-size="14" font-weight="bold" text-anchor="middle" fill="#1b5e20">S</text>
+  <circle cx="680" cy="180" r="14" fill="#bbdefb" stroke="#1565c0" stroke-width="2"/>
+  <text x="680" y="186" font-family="'Malgun Gothic', 'Segoe UI', sans-serif" font-size="14" font-weight="bold" text-anchor="middle" fill="#0d47a1">L</text>
+</svg>

@@ -1,0 +1,58 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="800" height="520" viewBox="0 0 800 520">
+  <rect width="800" height="520" fill="#ffffff"/>
+  <text x="400" y="30" font-family="'Malgun Gothic', 'Segoe UI', sans-serif" font-size="20" font-weight="bold" text-anchor="middle" fill="#222">가시성 그래프: 보이는 probe 쌍만 간선 (비용 = 거리)</text>
+  <!-- wall: x in [-0.1, 0.1], z in [-4, 0] -->
+  <rect x="392" y="300" width="16" height="200" fill="#eeeeee" stroke="#616161" stroke-width="2"/>
+  <text x="400" y="520" font-family="'Malgun Gothic', 'Segoe UI', sans-serif" font-size="12" text-anchor="middle" fill="#616161"> </text>
+  <text x="430" y="470" font-family="'Malgun Gothic', 'Segoe UI', sans-serif" font-size="12" fill="#616161">벽 (z ≤ 0)</text>
+  <!-- edges -->
+  <g stroke="#1565c0" stroke-width="2" fill="none">
+    <line x1="240" y1="400" x2="240" y2="250"/>
+    <line x1="240" y1="250" x2="240" y2="150"/>
+    <path d="M240 400 Q196 275 240 150" stroke="#1565c0" stroke-dasharray="4,3"/>
+    <line x1="560" y1="150" x2="560" y2="250"/>
+    <line x1="560" y1="250" x2="560" y2="400"/>
+    <path d="M560 150 Q604 275 560 400" stroke="#1565c0" stroke-dasharray="4,3"/>
+    <line x1="240" y1="250" x2="560" y2="250"/>
+    <line x1="240" y1="150" x2="560" y2="150"/>
+    <line x1="240" y1="250" x2="560" y2="150"/>
+    <line x1="240" y1="150" x2="560" y2="250"/>
+    <line x1="240" y1="400" x2="560" y2="150"/>
+    <line x1="240" y1="150" x2="560" y2="400"/>
+  </g>
+  <line x1="240" y1="400" x2="560" y2="400" stroke="#c62828" stroke-width="2" stroke-dasharray="8,6"/>
+  <text x="400" y="392" font-family="'Malgun Gothic', 'Segoe UI', sans-serif" font-size="13" text-anchor="middle" fill="#c62828">Q0–Q5: 벽에 막혀 간선 없음</text>
+  <!-- edge labels -->
+  <g font-family="'Malgun Gothic', 'Segoe UI', sans-serif" font-size="12" fill="#334f70">
+    <text x="222" y="330">3</text>
+    <text x="222" y="205">2</text>
+    <text x="300" y="245">5 (Q0–Q2)</text>
+    <text x="570" y="330">3</text>
+    <text x="570" y="205">2</text>
+    <text x="500" y="245">5 (Q3–Q5)</text>
+    <text x="380" y="240">4</text>
+    <text x="380" y="168">4</text>
+    <text x="345" y="200">4.472</text>
+    <text x="440" y="300">4.472</text>
+    <text x="390" y="335">6.403 (Q0–Q3)</text>
+    <text x="390" y="356">6.403 (Q2–Q5)</text>
+  </g>
+  <!-- probes -->
+  <g stroke-width="2">
+    <circle cx="240" cy="400" r="12" fill="#c8e6c9" stroke="#2e7d32"/>
+    <circle cx="240" cy="250" r="12" fill="#c8e6c9" stroke="#2e7d32"/>
+    <circle cx="240" cy="150" r="12" fill="#c8e6c9" stroke="#2e7d32"/>
+    <circle cx="560" cy="150" r="12" fill="#c8e6c9" stroke="#2e7d32"/>
+    <circle cx="560" cy="250" r="12" fill="#c8e6c9" stroke="#2e7d32"/>
+    <circle cx="560" cy="400" r="12" fill="#c8e6c9" stroke="#2e7d32"/>
+  </g>
+  <g font-family="'Malgun Gothic', 'Segoe UI', sans-serif" font-size="15" font-weight="bold" fill="#1b5e20">
+    <text x="200" y="405">Q0</text>
+    <text x="200" y="255">Q1</text>
+    <text x="200" y="155">Q2</text>
+    <text x="566" y="155">Q3</text>
+    <text x="566" y="255">Q4</text>
+    <text x="566" y="405">Q5</text>
+  </g>
+  <text x="400" y="496" font-family="'Malgun Gothic', 'Segoe UI', sans-serif" font-size="13" text-anchor="middle" fill="#616161">가로 x, 세로 z (위쪽이 +z). 같은 기둥 간선 + 벽 끝(z=0) 위를 지나는 간선 = 12개</text>
+</svg>

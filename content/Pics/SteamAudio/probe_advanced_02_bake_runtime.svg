@@ -1,0 +1,47 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="800" height="330" viewBox="0 0 800 330">
+  <defs>
+    <marker id="a2" markerWidth="10" markerHeight="10" refX="9" refY="5" orient="auto">
+      <path d="M0,0 L10,5 L0,10 z" fill="#616161"/>
+    </marker>
+  </defs>
+  <rect width="800" height="330" fill="#ffffff"/>
+  <text x="400" y="30" font-family="'Malgun Gothic', 'Segoe UI', sans-serif" font-size="20" font-weight="bold" text-anchor="middle" fill="#222">Bake와 Runtime을 나눈다</text>
+  <!-- bake row -->
+  <text x="30" y="70" font-family="'Malgun Gothic', 'Segoe UI', sans-serif" font-size="15" font-weight="bold" fill="#1565c0">Bake (오프라인, 한 번)</text>
+  <rect x="30" y="80" width="160" height="60" rx="8" fill="#bbdefb" stroke="#1565c0" stroke-width="2"/>
+  <text x="110" y="105" font-family="'Malgun Gothic', 'Segoe UI', sans-serif" font-size="14" text-anchor="middle" fill="#0d47a1">① probe 배치</text>
+  <text x="110" y="125" font-family="'Malgun Gothic', 'Segoe UI', sans-serif" font-size="12" text-anchor="middle" fill="#0d47a1">ProbeGenerator</text>
+  <rect x="230" y="80" width="160" height="60" rx="8" fill="#bbdefb" stroke="#1565c0" stroke-width="2"/>
+  <text x="310" y="105" font-family="'Malgun Gothic', 'Segoe UI', sans-serif" font-size="14" text-anchor="middle" fill="#0d47a1">② 가시성 그래프</text>
+  <text x="310" y="125" font-family="'Malgun Gothic', 'Segoe UI', sans-serif" font-size="12" text-anchor="middle" fill="#0d47a1">보이는 쌍만 간선</text>
+  <rect x="430" y="80" width="160" height="60" rx="8" fill="#bbdefb" stroke="#1565c0" stroke-width="2"/>
+  <text x="510" y="105" font-family="'Malgun Gothic', 'Segoe UI', sans-serif" font-size="14" text-anchor="middle" fill="#0d47a1">③ 최단 경로</text>
+  <text x="510" y="125" font-family="'Malgun Gothic', 'Segoe UI', sans-serif" font-size="12" text-anchor="middle" fill="#0d47a1">Dijkstra</text>
+  <rect x="630" y="80" width="160" height="60" rx="8" fill="#bbdefb" stroke="#1565c0" stroke-width="2"/>
+  <text x="710" y="105" font-family="'Malgun Gothic', 'Segoe UI', sans-serif" font-size="14" text-anchor="middle" fill="#0d47a1">④ 압축 저장</text>
+  <text x="710" y="125" font-family="'Malgun Gothic', 'Segoe UI', sans-serif" font-size="12" text-anchor="middle" fill="#0d47a1">SoundPath + n×n 표</text>
+  <line x1="190" y1="110" x2="228" y2="110" stroke="#616161" stroke-width="2" marker-end="url(#a2)"/>
+  <line x1="390" y1="110" x2="428" y2="110" stroke="#616161" stroke-width="2" marker-end="url(#a2)"/>
+  <line x1="590" y1="110" x2="628" y2="110" stroke="#616161" stroke-width="2" marker-end="url(#a2)"/>
+  <!-- runtime row -->
+  <text x="30" y="200" font-family="'Malgun Gothic', 'Segoe UI', sans-serif" font-size="15" font-weight="bold" fill="#743737">Runtime (실시간, 매 프레임)</text>
+  <rect x="30" y="210" width="160" height="60" rx="8" fill="#ffcdd2" stroke="#c62828" stroke-width="2"/>
+  <text x="110" y="235" font-family="'Malgun Gothic', 'Segoe UI', sans-serif" font-size="14" text-anchor="middle" fill="#b71c1c">① 직선 가림 확인</text>
+  <text x="110" y="255" font-family="'Malgun Gothic', 'Segoe UI', sans-serif" font-size="12" text-anchor="middle" fill="#b71c1c">막히면 경로 탐색</text>
+  <rect x="230" y="210" width="160" height="60" rx="8" fill="#ffcdd2" stroke="#c62828" stroke-width="2"/>
+  <text x="310" y="235" font-family="'Malgun Gothic', 'Segoe UI', sans-serif" font-size="14" text-anchor="middle" fill="#b71c1c">② 이웃 probe</text>
+  <text x="310" y="255" font-family="'Malgun Gothic', 'Segoe UI', sans-serif" font-size="12" text-anchor="middle" fill="#b71c1c">ProbeNeighborhood</text>
+  <rect x="430" y="210" width="160" height="60" rx="8" fill="#ffcdd2" stroke="#c62828" stroke-width="2"/>
+  <text x="510" y="235" font-family="'Malgun Gothic', 'Segoe UI', sans-serif" font-size="14" text-anchor="middle" fill="#b71c1c">③ 표 조회</text>
+  <text x="510" y="255" font-family="'Malgun Gothic', 'Segoe UI', sans-serif" font-size="12" text-anchor="middle" fill="#b71c1c">lookupShortestPath</text>
+  <rect x="630" y="210" width="160" height="60" rx="8" fill="#ffcdd2" stroke="#c62828" stroke-width="2"/>
+  <text x="710" y="235" font-family="'Malgun Gothic', 'Segoe UI', sans-serif" font-size="14" text-anchor="middle" fill="#b71c1c">④ 합성 → 소리</text>
+  <text x="710" y="255" font-family="'Malgun Gothic', 'Segoe UI', sans-serif" font-size="12" text-anchor="middle" fill="#b71c1c">PathEffect</text>
+  <line x1="190" y1="240" x2="228" y2="240" stroke="#616161" stroke-width="2" marker-end="url(#a2)"/>
+  <line x1="390" y1="240" x2="428" y2="240" stroke="#616161" stroke-width="2" marker-end="url(#a2)"/>
+  <line x1="590" y1="240" x2="628" y2="240" stroke="#616161" stroke-width="2" marker-end="url(#a2)"/>
+  <!-- stored data link -->
+  <line x1="710" y1="142" x2="540" y2="208" stroke="#616161" stroke-width="2" stroke-dasharray="6,5" marker-end="url(#a2)"/>
+  <text x="640" y="185" font-family="'Malgun Gothic', 'Segoe UI', sans-serif" font-size="12" fill="#616161">저장된 데이터</text>
+  <text x="400" y="312" font-family="'Malgun Gothic', 'Segoe UI', sans-serif" font-size="13" text-anchor="middle" fill="#616161">비싼 계산은 bake에서 끝내고, 실시간은 표 조회와 합성만 한다</text>
+</svg>
